@@ -7,6 +7,7 @@
 <title>Best Maid Agency Singapore | Domestic Helper Agency | United Channel Employment Agency</title>
 <meta name="description" content="United Channel Employment Agency: licensed Singapore maid agency since 2007, with its own training centre in Katong. Domestic helpers, part-time and contract cleaning, and aircon servicing.">
 <link rel="preload" href="assets/fonts/OpenSans-normal-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/img/logo.png" type="image/png">
 <style>
 @font-face{font-family:"Open Sans";src:url(assets/fonts/OpenSans-normal-var.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Open Sans";src:url(assets/fonts/OpenSans-italic-var.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
@@ -153,11 +154,11 @@ nav a[aria-current=page]{background:var(--blue);color:#fff}
 .reg{margin-top:28px}
 
 /* testimonials */
-.testi{background:var(--blue-soft);border-radius:6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;overflow:hidden}
-.testi-title{background:#fff;margin:22px;border-radius:4px;padding:28px;display:flex;flex-direction:column;justify-content:center;text-align:right}
+.testi{background:var(--blue-soft);border-radius:6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,3vw,40px);padding:clamp(24px,3.5vw,44px)}
+.testi-title{align-self:start;border-left:3px solid var(--blue-brand);padding:4px 0 4px 18px}
 .testi-title h2{font-size:clamp(26px,2.6vw,32px);font-weight:700;color:var(--blue)}
 .testi-title p{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:300;color:var(--blue)}
-.quotes{display:grid;gap:18px;padding:28px clamp(20px,3vw,36px) 28px 6px}
+.quotes{display:grid;gap:18px}
 .quotes figure{margin:0;background:#fff;border-radius:6px;padding:18px 20px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
 .quotes blockquote{margin:0;font-size:15.5px;font-style:italic;color:var(--ink)}
 .quotes figcaption{margin-top:8px;font-size:14px;font-weight:700;color:var(--blue)}
@@ -211,13 +212,19 @@ footer p{margin:0 0 10px}
 }
 @media (max-width:860px){
   .train-grid,.ba,.testi,.foot-grid{grid-template-columns:minmax(0,1fr)}
-  .testi-title{text-align:left;margin:16px 16px 0}
-  .quotes{padding:16px}
+  .testi{padding:22px 18px}
   .more-svc ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
   body{font-size:15.5px}
-  .svc-grid,.maids,.posts,.more-svc ul{grid-template-columns:minmax(0,1fr)}
+  .svc-grid,.posts,.more-svc ul{grid-template-columns:minmax(0,1fr)}
+  .maids{gap:12px}
+  .maid{padding:18px 10px 16px}
+  .avatar{width:64px;height:64px;font-size:22px;margin-bottom:10px}
+  .maid h3{font-size:13.5px}
+  .maid dl{font-size:13px;grid-template-columns:auto;justify-items:center;gap:0}
+  .maid dt{display:none}
+  .legal .wrap{flex-direction:column;text-align:left}
   .logo img{height:50px}
   .topbar .wrap{justify-content:center}
   .step{grid-template-columns:84px minmax(0,1fr)}
@@ -507,7 +514,7 @@ footer p{margin:0 0 10px}
     list.innerHTML = rows.length ? rows.map(m => `<li class="maid">
         <div class="avatar" aria-hidden="true">${esc(m.n.split(' ').map(w => w[0]).join('').slice(0,2))}</div>
         <h3>${esc(m.n)}</h3>
-        <dl><dt>Status:</dt><dd>${esc(m.st)}</dd><dt>Age:</dt><dd>${m.age}</dd><dt>Nationality:</dt><dd>${esc(m.nat)}</dd></dl>
+        <dl><dt>Status:</dt><dd>${esc(m.st)}</dd><dt>Age:</dt><dd>${m.age} yrs</dd><dt>Nationality:</dt><dd>${esc(m.nat)}</dd></dl>
         <a class="go" href="#register">View full profile</a></li>`).join('')
       : `<li class="empty">No maids with this status right now. Call 6344 8807 and we will find one for you.</li>`;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.st === st)));

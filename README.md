@@ -4,7 +4,12 @@ A revamp of the United Channel maid agency website, https://www.unitedchannel.co
 
 ## Preview link
 
-- **Revamp preview (site manager + homepage):** https://claude.ai/artifact/UrikFPDFSJy7bLRhnTxQq3. It's private to the owner until it is shared from its page on claude.ai.
+- **Revamp preview (GitHub Pages, rebuilt on every push to `main`):**
+  - Site manager: https://jianwongdesign.github.io/universal-maid/
+  - Homepage only: https://jianwongdesign.github.io/universal-maid/home.html
+  - Signboard concept (alternative): https://jianwongdesign.github.io/universal-maid/concepts/signboard.html
+- The preview is hidden from search engines (`noindex` and `robots.txt`), but anyone with the link can open it.
+- An older copy also exists as a private Claude artifact: https://claude.ai/artifact/UrikFPDFSJy7bLRhnTxQq3
 - **Run locally:** `cd site && python3 -m http.server 8765`, then open http://127.0.0.1:8765/
 
 ## Structure
