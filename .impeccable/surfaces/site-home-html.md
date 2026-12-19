@@ -21,3 +21,13 @@ STORY: The visitor recognises the agency, sees the current promotion and banners
 FIRST VIEWPORT: Small grey top bar (licences, call, WhatsApp); white header with the logo left and the menu right (active item as a blue pill); full-width blue promo bar "Full Time Maid Promotion!"; full-width banner slider with dots and arrows.
 FORM: Refinement of the incumbent live site (no concept roll; the client asked for minimal change after seeing the rolled direction, seed 3bbe981b). Signature: a working banner slider and the restored training-centre steps.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Deliberate changes from the live site (cited)
+- Top bar with licences, call and WhatsApp: puts the phone numbers in the first viewport, as STORY ends in a call or WhatsApp.
+- Maid status chips (All / Fresh / Transfer / Ex-SIN): the live site's Search Maid page already filters by these statuses, and this brings that filter onto the homepage list.
+- Maid cards show initials, not photos, with no salary line: the profiles are sample data, and PRODUCT.md bans stock faces and invented fees.
+- Testimonials put the title on the left and the quotes on the right, which suits a left-to-right read. The content is unchanged.
+- Contact band has Call + WhatsApp buttons instead of "Contact Us Now": a direct action rather than a jump to another page.
+- Band blue is #4766B2 where white text sits on it: white text on the live #5577C1 is about 4.4:1, below the 4.5:1 minimum. #5577C1 stays for rules, dots and accents.
+- Mobile banners use a 1200x600 left crop of each client banner, so the headline and phone number stay readable at 390px.
+- The training video plays inline from a self-hosted 720p copy, because the preview host blocks remote media.

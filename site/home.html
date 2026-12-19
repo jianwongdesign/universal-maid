@@ -33,6 +33,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Open Sans",s
 a{color:var(--blue);text-underline-offset:.18em}
 a:hover{color:var(--blue-dark)}
 :focus-visible{outline:3px solid var(--blue-brand);outline-offset:2px;border-radius:2px}
+.promo :focus-visible,.band :focus-visible,.contact-band :focus-visible,footer :focus-visible{outline-color:#fff}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 h1,h2,h3{color:var(--ink);line-height:1.2;margin:0}
@@ -78,10 +79,14 @@ nav a[aria-current=page]{background:var(--blue);color:#fff}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 .slides figure{margin:0;flex:0 0 100%;scroll-snap-align:start}
+.slides picture{display:block}
 .slides img{width:100%;aspect-ratio:1920/600;object-fit:cover}
+@media (max-width:560px){.slides img{aspect-ratio:2/1}}
 .slider-ctl{position:absolute;inset:auto 0 12px;display:flex;justify-content:center;align-items:center;gap:10px}
-.dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.4);padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.dot[aria-current=true]{background:#fff}
+.slider-ctl{gap:2px}
+.dot{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.4);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.dot[aria-current=true]::before{background:var(--blue);box-shadow:0 0 0 2px var(--blue),0 1px 4px rgba(0,0,0,.25)}
 .arrow{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--ink);display:grid;place-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .arrow:hover{background:#fff}
 .arrow svg{width:18px;height:18px}
@@ -123,13 +128,9 @@ nav a[aria-current=page]{background:var(--blue);color:#fff}
 .step .txt{position:relative;margin-left:26px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:14.5px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
 .step .txt::before{content:"";position:absolute;left:-28px;top:50%;width:26px;border-top:2px dashed #B9C6DE}
 .step .txt b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-.video{position:relative;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 6px 20px rgba(20,30,60,.15)}
-.video img{width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.85}
-.video a{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
-.video .play{width:72px;height:72px;border-radius:50%;background:var(--blue);display:grid;place-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s}
-.video a:hover .play{transform:scale(1.06)}
-.video .play svg{width:26px;height:26px;margin-left:4px}
-.video span.cap{background:rgba(0,0,0,.55);padding:4px 12px;border-radius:14px;font-size:14px}
+.video{position:relative;margin:0;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(20,30,60,.15)}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.video figcaption{padding:10px 14px;background:#fff;font-size:14px;color:var(--text)}
 
 /* latest maid */
 .maid-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
@@ -188,7 +189,11 @@ footer h3{color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;let
 footer p{margin:0 0 10px}
 .links{list-style:none;margin:0;padding:0}
 .links li{border-bottom:1px solid #2E353D;padding:7px 0}
-.links li::before{content:"›";margin-right:8px;color:var(--blue-brand)}
+.links li::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;background:var(--blue-brand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3l7 7-7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3l7 7-7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.go::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:5px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3l7 7-7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3l7 7-7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat;vertical-align:-.02em}
+.social{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.social svg{width:22px;height:22px}
+.contact-band .acts{display:flex;flex-wrap:wrap;gap:10px}
 .contact dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
 .contact dt{color:#8A939F}
 .contact dd{margin:0;color:#D8DEE6}
@@ -220,8 +225,8 @@ footer p{margin:0 0 10px}
   .step .txt::before{left:-20px;width:18px}
   .arrow{display:none}
   .slider-ctl{position:static;padding:10px 0 4px}
-  .dot{border-color:var(--blue-brand);box-shadow:none;background:#fff}
-  .dot[aria-current=true]{background:var(--blue-brand)}
+  .dot::before{border-color:var(--blue-brand);box-shadow:none;background:#fff}
+  .dot[aria-current=true]::before{background:var(--blue-brand)}
   .band-row .btn,.contact-band .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -248,9 +253,10 @@ footer p{margin:0 0 10px}
         <li><a href="#services">UC Cleaning</a></li>
         <li><a href="#maids">Search Maid</a></li>
         <li><a href="#blog">Blog</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://www.unitedchannel.com.sg/faq/">FAQ</a></li>
         <li><a href="#awards">Awards</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#testimonials">Testimonial &amp; Gallery</a></li>
+        <li><a href="https://www.unitedchannel.com.sg/useful-link/">Useful Links</a></li>
         <li><a href="#contact">Contact Us</a></li>
       </ul>
     </nav>
@@ -267,10 +273,10 @@ footer p{margin:0 0 10px}
 
 <section class="slider" aria-label="Highlights" aria-roledescription="carousel">
   <div class="slides" id="slides" tabindex="0">
-    <figure><img src="assets/img/banner-no1-agency.webp" alt="The No. 1 Maid Agency in Singapore. Apartment, home, office. Call us now 6344 8807." width="1920" height="601"></figure>
-    <figure><img src="assets/img/banner-fdw-training.webp" alt="One of the best FDW Training Center in Singapore. Free work permit renewal (T&amp;C apply). Call us now 6344 8807." width="1920" height="600"></figure>
-    <figure><img src="assets/img/banner-long-term-cleaning.webp" alt="Affordable long-term cleaning service for apartments, homes and offices. Call us now 6344 8807." width="1920" height="600"></figure>
-    <figure><img src="assets/img/banner-part-time-cleaning.webp" alt="Part-time cleaning service for apartments, homes and offices. Call us now 6344 8807." width="1920" height="600"></figure>
+    <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-no1-agency-mobile.webp" width="1200" height="600"><img src="assets/img/banner-no1-agency.webp" alt="The No. 1 Maid Agency in Singapore. Apartment, home, office. Call us now 6344 8807." width="1920" height="601"></picture></figure>
+    <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-fdw-training-mobile.webp" width="1200" height="600"><img src="assets/img/banner-fdw-training.webp" alt="One of the best FDW Training Center in Singapore. Free work permit renewal (T&amp;C apply). Call us now 6344 8807." width="1920" height="600"></picture></figure>
+    <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-long-term-cleaning-mobile.webp" width="1200" height="600"><img src="assets/img/banner-long-term-cleaning.webp" alt="Affordable long-term cleaning service for apartments, homes and offices. Call us now 6344 8807." width="1920" height="600"></picture></figure>
+    <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-part-time-cleaning-mobile.webp" width="1200" height="600"><img src="assets/img/banner-part-time-cleaning.webp" alt="Part-time cleaning service for apartments, homes and offices. Call us now 6344 8807." width="1920" height="600"></picture></figure>
   </div>
   <button class="arrow prev" type="button" id="sPrev" aria-label="Previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
   <button class="arrow next" type="button" id="sNext" aria-label="Next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
@@ -290,19 +296,19 @@ footer p{margin:0 0 10px}
     <div class="svc-grid">
       <article class="svc">
         <img src="assets/img/training-3.webp" alt="Helpers practising infant and patient care at the training centre" width="1400" height="933">
-        <div class="svc-body"><h3>Maid Agency</h3><p>United Channel is the No. 1 maid specialist in Singapore, one of the reputable and fast-growing major players in the industry.</p><a class="more" href="#maids">Search maids ›</a></div>
+        <div class="svc-body"><h3>Maid Agency</h3><p>United Channel is the No. 1 maid specialist in Singapore, one of the reputable and fast-growing major players in the industry.</p><a class="more go" href="#maids">Search maids</a></div>
       </article>
       <article class="svc">
         <img src="assets/img/banner-long-term-cleaning.webp" alt="Cleaner holding a basket of cleaning supplies" width="1920" height="600" style="object-position:100% 30%">
-        <div class="svc-body"><h3>Contracted Cleaning</h3><p>Residential cleaning for HDB, condos and landed homes, plus office, contractual and ad-hoc cleaning.</p><a class="more" href="#contact">Get a quote ›</a></div>
+        <div class="svc-body"><h3>Contracted Cleaning</h3><p>Residential cleaning for HDB, condos and landed homes, plus office, contractual and ad-hoc cleaning.</p><a class="more go" href="#contact">Get a quote</a></div>
       </article>
       <article class="svc">
         <img src="assets/img/training-5.webp" alt="A cleaner vacuuming a room" width="1400" height="933">
-        <div class="svc-body"><h3>Part Time Cleaning</h3><p>We keep a standard for cleaning and go beyond it. Customer satisfaction is one of our core values.</p><p class="price">From $18/hr</p><a class="more" href="#contact">Book a cleaner ›</a></div>
+        <div class="svc-body"><h3>Part Time Cleaning</h3><p>We keep a standard for cleaning and go beyond it. Customer satisfaction is one of our core values.</p><p class="price">From $18/hr</p><a class="more go" href="#contact">Book a cleaner</a></div>
       </article>
       <article class="svc">
         <img src="assets/img/aircon-1.webp" alt="Technician testing an aircon fan coil" width="640" height="480">
-        <div class="svc-body"><h3>Aircon Servicing</h3><p>General cleaning, chemical wash for all models, installation and replacement, maintenance and repair.</p><a class="more" href="#contact">Book a technician ›</a></div>
+        <div class="svc-body"><h3>Aircon Servicing</h3><p>General cleaning, chemical wash for all models, installation and replacement, maintenance and repair.</p><a class="more go" href="#contact">Book a technician</a></div>
       </article>
     </div>
     <div class="more-svc">
@@ -334,13 +340,12 @@ footer p{margin:0 0 10px}
         <li class="step"><div class="ph"><img src="assets/img/training-1.webp" alt="Helpers practising ironing" width="1400" height="933"></div><div class="txt"><b>On arrival in Singapore</b>Additional training is held at our training centres to refresh and ensure the standard of our foreign domestic workers.</div></li>
         <li class="step"><div class="ph"><img src="assets/img/training-2.webp" alt="A helper practising elderly care with a wheelchair" width="1400" height="933"></div><div class="txt"><b>Assessed and matched</b>Trainers assess each helper. Based on their reports, our staff can better advise employers and match the helper who best suits your requirements.</div></li>
       </ol>
-      <div class="video">
-        <img src="assets/img/training-5.webp" alt="" width="1400" height="933">
-        <a href="https://www.unitedchannel.com.sg/wp-content/uploads/2020/08/United-Channel-Employment-Agency-Training-Of-Maids.mp4" target="_blank" rel="noopener">
-          <span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></span>
-          <span class="cap">Watch: training of maids (2:17)</span>
-        </a>
-      </div>
+      <figure class="video">
+        <video controls preload="none" playsinline poster="assets/img/training-5.webp" width="1280" height="720">
+          <source src="assets/video/training-of-maids.mp4" type="video/mp4">
+        </video>
+        <figcaption>United Channel Employment Agency: training of maids (2:17)</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -358,7 +363,7 @@ footer p{margin:0 0 10px}
     </div>
     <ul class="maids" id="maidList" aria-live="polite"></ul>
     <p class="note">Sample profiles for this preview. The live site will show real profiles from the maid database.</p>
-    <div class="band reg"><div class="band-row">
+    <div class="band reg" id="register"><div class="band-row">
       <p>Register as a member to view profile details of our maids.</p>
       <a class="btn btn-light" href="#contact">Register now</a>
     </div></div>
@@ -416,10 +421,9 @@ footer p{margin:0 0 10px}
 <section class="contact-band" id="contact" aria-labelledby="c-t">
   <div class="wrap">
     <h2 id="c-t">Contact The #1 Singapore Maid Agency</h2>
-    <a class="btn btn-dark" href="https://wa.me/6592300333">WhatsApp us now</a>
+    <div class="acts"><a class="btn btn-light" href="tel:+6563448807">Call 6344 8807</a><a class="btn btn-dark" href="https://wa.me/6592300333">WhatsApp 9230 0333</a></div>
   </div>
 </section>
-<span id="faq"></span>
 </main>
 
 <footer>
@@ -428,6 +432,7 @@ footer p{margin:0 0 10px}
       <h3>Maid Agency Singapore</h3>
       <p>Founded in 2007, United Channel has been growing steadily over the years to become one of the major players in the industry. Our main objective is to help working Singaporeans with their household chores.</p>
       <p>Licence No. 07C4306<br>Licence No. 11C4954</p>
+      <a class="social" href="https://www.facebook.com/unitedchannel/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>United Channel on Facebook</a>
     </div>
     <div>
       <h3>Quick Links</h3>
@@ -439,6 +444,7 @@ footer p{margin:0 0 10px}
         <li><a href="#about">Training Centre</a></li>
         <li><a href="#awards">Awards</a></li>
         <li><a href="#contact">Our Location</a></li>
+        <li><a href="https://www.unitedchannel.com.sg/useful-link/">Useful Links</a></li>
       </ul>
     </div>
     <div class="contact">
@@ -501,7 +507,7 @@ footer p{margin:0 0 10px}
         <div class="avatar" aria-hidden="true">${esc(m.n.split(' ').map(w => w[0]).join('').slice(0,2))}</div>
         <h3>${esc(m.n)}</h3>
         <dl><dt>Status:</dt><dd>${esc(m.st)}</dd><dt>Age:</dt><dd>${m.age}</dd><dt>Nationality:</dt><dd>${esc(m.nat)}</dd></dl>
-        <a href="#contact">Read more ›</a></li>`).join('')
+        <a class="go" href="#register">View full profile</a></li>`).join('')
       : `<li class="empty">No maids with this status right now. Call 6344 8807 and we will find one for you.</li>`;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.st === st)));
   }

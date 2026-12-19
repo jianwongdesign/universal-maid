@@ -8,6 +8,18 @@ Add the newest entry at the top. Record decisions, page merges and removals, red
 - Fixed what is broken on the live homepage: the empty "Our Services" section, the empty training-centre photos, the blank maid photos, the testimonials that don't load, and the injected spam text.
 - Small improvements: a top bar with the licence numbers and phones, a working banner slider, a services grid with all 12 helper services listed, a play button linking the training video, maid status filters, a tidier footer, and a proper mobile menu.
 - The site manager can now switch between "Minor refresh" and "Signboard concept" above the preview.
+- Review fixes (v2.1–2.2):
+  - The training video plays inline (self-hosted 720p copy).
+  - Phone-sized banner crops.
+  - The active slider dot is visible, and all dots are 24px tap targets.
+  - Call and WhatsApp buttons in the contact strip.
+  - "Useful Links", "Testimonial & Gallery" and Facebook restored.
+  - SVG chevrons replace the "›" characters.
+  - FAQ links to the live FAQ page.
+  - White focus ring on blue.
+  - Provenance for every image and the video.
+  - DESIGN.md rewritten for the refreshed look.
+- Open question for the client: text bands use #4766B2 (slightly deeper than the live #5577C1) so white text passes contrast. Switch back if the exact blue is preferred.
 
 ## 2026-12-19: Colour back to the original brand blue (v1.2)
 - Client decision: use the current website's brand blue (#5577C1, from the logo) instead of red and yellow. The signboard layout stays the same.
