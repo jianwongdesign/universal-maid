@@ -103,3 +103,6 @@ Add the newest entry at the top. Record decisions, page merges and removals, red
 - [ ] Build the 301 redirect map from `site-audit/all-urls.csv`
 - [ ] Choose the tech stack: stay on WordPress or move to a new build
 - [ ] Design the homepage and page templates
+
+## v2.8 — Hero photos rebuilt
+Replaced the cyan banner crops (baked-in dots, bubbles, low res) with 1035x690 versions of the client's own training-centre photos: agency=training-3, training=training-2, contract cleaning=training-5, part-time=training-1. A code-based cleanup of the banner crops was tried (OpenCV inpaint + brand duotone) and rejected: it either smeared faces or left the overlays.
