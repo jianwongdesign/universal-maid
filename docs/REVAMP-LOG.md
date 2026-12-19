@@ -2,6 +2,17 @@
 
 Add the newest entry at the top. Record decisions, page merges and removals, redirects, and design or content updates.
 
+## 2026-12-19: Modern hero section (v2.3)
+- Client feedback: the top of the homepage "looks boring" and should feel slightly more 2026.
+- The blue promo bar is replaced by a hero:
+  - The promo becomes a pill badge (still editable in the site manager).
+  - A real H1, "The No. 1 maid agency in Singapore", in the light + bold blue title style.
+  - A short intro, rounded "Search maids" and "Call 6344 8807" buttons, and trust ticks (since 2007, EA licence, own training centre).
+  - A rounded training-centre photo with two floating info cards ($18/hr cleaning; trained before deployment).
+  - A soft blue glow and dot pattern in the background, and a gentle entrance animation (off when reduced motion is set).
+- The banner slider now sits below the hero as a rounded card. The "No. 1" banner moved to the end of the rotation so it doesn't repeat the headline.
+- Everything else is unchanged: colours, font, logo, menu and section order.
+
 ## 2026-12-19: Minor refresh replaces the signboard concept (v2)
 - Client feedback: the signboard design was "too different". The client wants something similar to the current site, with only a minor revamp.
 - New `site/home.html` keeps the live site's layout, blue (#5577C1), Open Sans font, logo, menu and section order, plus its real banners and award images.

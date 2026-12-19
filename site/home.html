@@ -35,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Open Sans",s
 a{color:var(--blue);text-underline-offset:.18em}
 a:hover{color:var(--blue-dark)}
 :focus-visible{outline:3px solid var(--blue-brand);outline-offset:2px;border-radius:2px}
-.promo :focus-visible,.band :focus-visible,.contact-band :focus-visible,footer :focus-visible{outline-color:#fff}
+.band :focus-visible,.contact-band :focus-visible,footer :focus-visible{outline-color:#fff}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 h1,h2,h3{color:var(--ink);line-height:1.2;margin:0}
@@ -69,15 +69,57 @@ nav a[aria-current=page]{background:var(--blue);color:#fff}
 .menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#fff;font:600 14px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
 .menu-btn svg{width:20px;height:20px}
 
-/* promo bar */
-.promo{background:var(--blue);color:#fff}
-.promo .wrap{padding-block:18px 20px}
-.promo strong{display:block;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.15}
-.promo p{margin:2px 0 0;font-size:clamp(16px,1.6vw,20px)}
-.promo em{font-weight:700}
+/* hero (2026 refresh) */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 88% 0%,rgba(85,119,193,.13),transparent 62%),
+  linear-gradient(180deg,#F4F8FD 0%,#FFFFFF 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(71,102,178,.14) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask:radial-gradient(640px 440px at 82% 38%,#000,transparent 72%);mask:radial-gradient(640px 440px at 82% 38%,#000,transparent 72%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,84px) clamp(36px,5vw,64px)}
+.hero-promo{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 16px 8px 12px;border-radius:999px;background:#fff;border:1px solid #D6E0F0;box-shadow:0 4px 14px rgba(20,30,60,.06);font-size:14px;color:var(--text);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.hero-promo:hover{border-color:var(--blue-brand);box-shadow:0 6px 18px rgba(20,30,60,.10);color:var(--text)}
+.hero-promo strong{color:var(--blue);font-weight:700}
+.hero-promo .sep{width:1px;height:14px;background:#D6E0F0}
+.pulse{position:relative;width:10px;height:10px;border-radius:50%;background:#1F9D6B}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #1F9D6B;opacity:0;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+.hero h1{margin:22px 0 0;font-size:clamp(38px,5.2vw,64px);line-height:1.04;letter-spacing:-.025em;font-weight:300;color:var(--ink);text-wrap:balance}
+.hero h1 b{font-weight:800;color:var(--blue)}
+.lede{margin:20px 0 0;max-width:52ch;font-size:clamp(16px,1.3vw,18px);line-height:1.65;color:var(--text)}
+.hero-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn-lg{min-height:54px;padding:0 28px;border-radius:999px;font-size:14.5px;gap:10px}
+.btn-lg svg{width:18px;height:18px}
+.btn-blue.btn-lg{box-shadow:0 8px 20px rgba(71,102,178,.32)}
+.btn-blue.btn-lg:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(71,102,178,.38)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid #C9D5EA}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.trust{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600;color:var(--ink)}
+.trust li{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--blue-soft);color:var(--blue)}
+.hero-media{position:relative;padding:18px 0 34px 26px}
+.hero-photo{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,30,60,.35);rotate:1.5deg}
+.hero-photo img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.hero-media::before{content:"";position:absolute;right:-40px;top:-20px;width:220px;height:220px;border-radius:50%;background:var(--blue-brand);opacity:.14}
+.float{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 14px 34px rgba(20,30,60,.16);font-size:13.5px;line-height:1.35;color:var(--text)}
+.float b{display:block;color:var(--ink);font-size:14px}
+.float small{font-size:12.5px;color:var(--muted)}
+.f1{left:0;bottom:6px}
+.f1 .ico{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-content:center}
+.f1 .ico svg{width:22px;height:22px}
+.f2{right:-8px;top:0;flex-direction:row-reverse;text-align:right}
+.f2 .big{font-size:28px;font-weight:800;color:var(--blue);letter-spacing:-.02em;line-height:1}
+.f2 .big small{font-size:13px;font-weight:700;color:var(--blue)}
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*,.hero-media{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>:nth-child(2){animation-delay:.06s}.hero-copy>:nth-child(3){animation-delay:.12s}.hero-copy>:nth-child(4){animation-delay:.18s}.hero-copy>:nth-child(5){animation-delay:.24s}
+  .hero-media{animation-delay:.15s}
+  .float{animation:bob 6s ease-in-out infinite}.f2{animation-delay:-3s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-6px)}}
 
 /* banner slider */
-.slider{position:relative;background:var(--grey)}
+.slider{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.slider-in{position:relative;border-radius:20px;overflow:hidden;background:var(--grey);box-shadow:0 10px 30px rgba(20,30,60,.10)}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 .slides figure{margin:0;flex:0 0 100%;scroll-snap-align:start}
@@ -211,11 +253,19 @@ footer p{margin:0 0 10px}
   .svc-grid,.maids{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-media{max-width:560px;padding:14px 8px 30px 8px}
   .train-grid,.ba,.testi,.foot-grid{grid-template-columns:minmax(0,1fr)}
   .testi{padding:22px 18px}
   .more-svc ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-promo{font-size:13px;border-radius:18px}
+  .hero-promo .sep{display:none}
+  .f2 .big{font-size:22px}
+  .float{padding:10px 12px;font-size:12.5px}
+  .slider-in{border-radius:14px}
   body{font-size:15.5px}
   .svc-grid,.posts,.more-svc ul{grid-template-columns:minmax(0,1fr)}
   .maids{gap:12px}
@@ -272,23 +322,47 @@ footer p{margin:0 0 10px}
 </header>
 
 <main id="top">
-<section class="promo" aria-label="Current promotion">
-  <div class="wrap">
-    <strong data-cms="promoTitle">Full Time Maid Promotion!</strong>
-    <p data-cms="promoText"><em>Free</em> Air Ticket, <em>Free</em> In-House Training</p>
+<section class="hero" aria-labelledby="hero-t">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <a class="hero-promo" href="#contact">
+        <span class="pulse" aria-hidden="true"></span>
+        <strong data-cms="promoTitle">Full Time Maid Promotion!</strong>
+        <span class="sep" aria-hidden="true"></span>
+        <span data-cms="promoText">Free Air Ticket, Free In-House Training</span>
+      </a>
+      <h1 id="hero-t">The <b>No.&nbsp;1 maid agency</b> in Singapore</h1>
+      <p class="lede">Licensed since 2007, with our own training centre in Katong. We match you with a trained helper and keep helping after placement. Part-time cleaning from $18/hr and aircon servicing too.</p>
+      <div class="hero-cta">
+        <a class="btn btn-blue btn-lg" href="#maids">Search maids</a>
+        <a class="btn btn-ghost btn-lg" href="tel:+6563448807"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6.6 2.5 8.4 6c.2.4.1.9-.2 1.2L7 8.4a10.6 10.6 0 0 0 4.6 4.6l1.2-1.2c.3-.3.8-.4 1.2-.2l3.5 1.8c.4.2.6.7.5 1.1l-.5 2.2c-.1.5-.5.8-1 .8C9.2 17.5 2.5 10.8 2.5 3.5c0-.5.3-.9.8-1l2.2-.5c.4-.1.9.1 1.1.5z"/></svg>Call 6344 8807</a>
+      </div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Since 2007</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>EA Licence 07C4306</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Own training centre</li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <div class="hero-photo"><img src="assets/img/training-3.webp" alt="Helpers practising infant and patient care at the United Channel training centre" width="1400" height="933" fetchpriority="high"></div>
+      <div class="float f1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2 2 6l8 4 8-4-8-4zm-5 6v4c0 1.7 2.2 3 5 3s5-1.3 5-3V8l-5 2.5L5 8z" fill="currentColor"/></svg></span><span><b>Trained before deployment</b><small>and again in Singapore</small></span></div>
+      <div class="float f2"><span class="big">$18<small>/hr</small></span><span>Part-time cleaning<br>from</span></div>
+    </div>
   </div>
 </section>
 
 <section class="slider" aria-label="Highlights" aria-roledescription="carousel">
+  <div class="slider-in">
   <div class="slides" id="slides" tabindex="0">
-    <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-no1-agency-mobile.webp" width="1200" height="600"><img src="assets/img/banner-no1-agency.webp" alt="The No. 1 Maid Agency in Singapore. Apartment, home, office. Call us now 6344 8807." width="1920" height="601"></picture></figure>
     <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-fdw-training-mobile.webp" width="1200" height="600"><img src="assets/img/banner-fdw-training.webp" alt="One of the best FDW Training Center in Singapore. Free work permit renewal (T&amp;C apply). Call us now 6344 8807." width="1920" height="600"></picture></figure>
     <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-long-term-cleaning-mobile.webp" width="1200" height="600"><img src="assets/img/banner-long-term-cleaning.webp" alt="Affordable long-term cleaning service for apartments, homes and offices. Call us now 6344 8807." width="1920" height="600"></picture></figure>
     <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-part-time-cleaning-mobile.webp" width="1200" height="600"><img src="assets/img/banner-part-time-cleaning.webp" alt="Part-time cleaning service for apartments, homes and offices. Call us now 6344 8807." width="1920" height="600"></picture></figure>
+    <figure><picture><source media="(max-width: 560px)" srcset="assets/img/banner-no1-agency-mobile.webp" width="1200" height="600"><img src="assets/img/banner-no1-agency.webp" alt="The No. 1 Maid Agency in Singapore. Apartment, home, office. Call us now 6344 8807." width="1920" height="601"></picture></figure>
   </div>
   <button class="arrow prev" type="button" id="sPrev" aria-label="Previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
   <button class="arrow next" type="button" id="sNext" aria-label="Next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
   <div class="slider-ctl" id="dots"></div>
+  </div>
 </section>
 
 <div class="wrap cta-wrap">
@@ -303,7 +377,7 @@ footer p{margin:0 0 10px}
     <h2 class="title" id="svc-t">Our <b>Services</b></h2>
     <div class="svc-grid">
       <article class="svc">
-        <img src="assets/img/training-3.webp" alt="Helpers practising infant and patient care at the training centre" width="1400" height="933">
+        <img src="assets/img/training-4.webp" alt="Helpers in a classroom lesson at the training centre" width="1400" height="933">
         <div class="svc-body"><h3>Maid Agency</h3><p>United Channel is the No. 1 maid specialist in Singapore, one of the reputable and fast-growing major players in the industry.</p><a class="more go" href="#maids">Search maids</a></div>
       </article>
       <article class="svc">
