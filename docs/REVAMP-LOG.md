@@ -2,6 +2,15 @@
 
 Add the newest entry at the top. Record decisions, page merges and removals, redirects, and design or content updates.
 
+## 2026-12-19: Banners become the hero (v2.6)
+- Client request: reuse the banner images in the home hero and redesign the layout to suit.
+- The hero now runs, top to bottom:
+  1. A full-width blue promotion strip (as on the live site).
+  2. The 4 client banners full width with arrows and dots (phone-sized crops on mobile).
+  3. A panel with the H1, intro and facts on the left, and the Find a helper search on the right.
+- Nothing covers the banners, so their "Call us now 6344 8807" stays visible.
+- The training photo collage was removed from the hero; those photos are still used in the Training Centre section.
+
 ## 2026-12-19: Lower sections refreshed, footer brand (v2.5)
 - Client feedback: put the logo and "United Channel" in the footer, and make every other section look less old.
 - Footer: a brand row with the logo on a white tile, "United Channel · Employment Agency Pte Ltd · Since 2007", and the Facebook link.
