@@ -2,6 +2,21 @@
 
 Add the newest entry at the top. Record decisions, page merges and removals, redirects, and design or content updates.
 
+## 2026-12-19: Lower sections refreshed, footer brand (v2.5)
+- Client feedback: put the logo and "United Channel" in the footer, and make every other section look less old.
+- Footer: a brand row with the logo on a white tile, "United Channel · Employment Agency Pte Ltd · Since 2007", and the Facebook link.
+- Site-wide:
+  - Buttons in sentence case (no all-caps).
+  - Larger section titles, each with a one-line intro.
+  - Card titles in sentence case.
+- UC Cleaning: the strip now shows the $18/hr price clearly beside "Hire a cleaner".
+- Services: the helper services panel has an intro and a two-column list with dividers.
+- Training: numbered steps (01–03) joined by a dashed timeline. The video caption is simplified.
+- Latest Maid: compact cards with colour-coded status tags (Fresh, Transfer, Ex-SIN).
+- Testimonials: the quotes sit side by side in regular (non-italic) type.
+- Blog and Awards: sentence-case links and a simpler awards line.
+- Contact: the blue section has the address with a "Get directions" link, the phones and the email.
+
 ## 2026-12-19: Hero without template effects (v2.4)
 - Client feedback: "enhance further, don't have AI slop".
 - Removed the template moves: the pulsing badge, floating bobbing stat cards, the dot-grid glow, the tilted photo, the tick row and the pill buttons with coloured glow.

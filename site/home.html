@@ -35,14 +35,14 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Open Sans",s
 a{color:var(--blue);text-underline-offset:.18em}
 a:hover{color:var(--blue-dark)}
 :focus-visible{outline:3px solid var(--blue-brand);outline-offset:2px;border-radius:2px}
-.band :focus-visible,.contact-band :focus-visible,footer :focus-visible{outline-color:#fff}
+.band :focus-visible,.uc-card :focus-visible,.reach :focus-visible,footer :focus-visible{outline-color:#fff}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 h1,h2,h3{color:var(--ink);line-height:1.2;margin:0}
-.title{font-size:clamp(28px,3vw,36px);font-weight:300;color:var(--blue);letter-spacing:-.01em}
+.title{font-size:clamp(30px,3.2vw,40px);font-weight:300;color:var(--blue);letter-spacing:-.01em}
 .title b{font-weight:700}
 .sec{padding:clamp(48px,6vw,80px) 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:4px;font:700 14px/1 "Open Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;transition:background .2s,box-shadow .2s,transform .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:4px;font:700 15px/1 "Open Sans",sans-serif;letter-spacing:0;text-decoration:none;cursor:pointer;border:0;transition:background .2s,box-shadow .2s,transform .2s}
 .btn-light{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,60,.18)}
 .btn-light:hover{background:var(--blue-soft);color:var(--ink);transform:translateY(-1px)}
 .btn-dark{background:var(--foot);color:#fff}
@@ -118,66 +118,83 @@ nav a[aria-current=page]{background:var(--blue);color:#fff}
 .arrow svg{width:18px;height:18px}
 .arrow.prev{left:12px}.arrow.next{right:12px}
 
-/* blue call-to-action band */
+/* section heads */
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px}
+.sec-head .sub{margin:10px 0 0;max-width:56ch;font-size:clamp(16px,1.3vw,17.5px);color:var(--text)}
+
+/* UC Cleaning band */
+.uc{padding-top:clamp(28px,4vw,44px)}
+.uc-card{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:20px clamp(24px,4vw,48px);background:var(--blue);color:#fff;border-radius:6px;padding:26px clamp(22px,4vw,44px)}
+.uc-card h2{color:#fff;font-size:clamp(22px,2.2vw,26px);font-weight:700;letter-spacing:-.01em}
+.uc-card p{margin:6px 0 0;font-size:16px;line-height:1.55;color:#F2F5FB;max-width:58ch}
+.uc-price{display:grid;justify-items:end;line-height:1.1;padding-left:clamp(20px,3vw,40px);border-left:1px solid rgba(255,255,255,.28)}
+.uc-from{font-size:13.5px;color:#F2F5FB}
+.uc-amt{font-size:clamp(34px,3.4vw,44px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.uc-amt small{font-size:15px;font-weight:600;margin-left:2px}
+
+/* blue bands (register) */
 .band{background:var(--blue);color:#fff;border-radius:6px}
-.band-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:26px clamp(20px,4vw,48px)}
-.band p{margin:0;font-size:clamp(17px,1.7vw,20px);line-height:1.45;max-width:60ch}
-.band b{font-weight:700}
-.cta-wrap{padding-top:clamp(28px,4vw,40px)}
+.band-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:24px clamp(20px,4vw,44px)}
+.band p{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.45;max-width:60ch}
 
 /* services */
-.svc-grid{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.svc{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue-brand);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(20,30,60,.05);transition:box-shadow .2s,transform .2s}
-.svc:hover{box-shadow:0 10px 24px rgba(20,30,60,.10);transform:translateY(-2px)}
-.svc img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.svc-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.svc h3{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--blue)}
-.svc p{margin:0;font-size:14.5px}
-.svc .price{font-weight:700;color:var(--ink)}
-.svc a.more{margin-top:auto;font-size:14px;font-weight:700;text-decoration:none}
+.svc-grid{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.svc{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue-brand);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.svc:hover{box-shadow:0 12px 28px rgba(20,30,60,.10);transform:translateY(-2px)}
+.svc img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.svc-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc h3{font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.svc p{margin:0;font-size:15px;line-height:1.6}
+.svc .price{font-weight:700;color:var(--blue)}
+.svc a.more{margin-top:auto;padding-top:6px;font-size:15px;font-weight:700;text-decoration:none}
 .svc a.more:hover{text-decoration:underline}
-.more-svc{margin-top:28px;background:var(--grey);border-radius:6px;padding:20px clamp(18px,3vw,28px)}
-.more-svc h3{font-size:15px;font-weight:700;margin-bottom:10px}
-.more-svc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 24px;font-size:14.5px}
-.more-svc li{display:flex;gap:10px;align-items:baseline}
-.more-svc li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--blue-brand);transform:translateY(-2px)}
-.more-svc a{color:var(--text);text-decoration:none}
+.more-svc{margin-top:26px;border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:20px 40px;padding:24px clamp(20px,3vw,32px);background:var(--grey)}
+.more-svc h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.more-svc .more-sub{margin:6px 0 0;font-size:14.5px;color:var(--text)}
+.more-svc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;font-size:15px}
+.more-svc li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.more-svc li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue-brand)}
+.more-svc a{color:var(--ink);text-decoration:none}
 .more-svc a:hover{color:var(--blue);text-decoration:underline}
 
 /* training centre */
 .train{background:var(--grey)}
-.train-grid{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
-.step{display:grid;grid-template-columns:108px minmax(0,1fr);gap:0;align-items:center}
-.step .ph{position:relative;width:108px;height:108px;border-radius:50%;padding:4px;border:2px dashed #B9C6DE;background:#fff}
+.train-grid{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.steps::before{content:"";position:absolute;left:47px;top:48px;bottom:48px;border-left:2px dashed #B9C6DE}
+.step{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;align-items:center}
+.step .ph{width:96px;height:96px;border-radius:50%;padding:4px;border:2px dashed #B9C6DE;background:#fff}
 .step .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.step .txt{position:relative;margin-left:26px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:14.5px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
-.step .txt::before{content:"";position:absolute;left:-28px;top:50%;width:26px;border-top:2px dashed #B9C6DE}
-.step .txt b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-.video{position:relative;margin:0;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(20,30,60,.15)}
+.step .txt{font-size:15px;line-height:1.6}
+.step .txt b{display:flex;align-items:baseline;gap:10px;color:var(--ink);font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
+.step .num{font-size:14px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.video{position:relative;margin:0;border-radius:6px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(20,30,60,.10)}
 .video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
-.video figcaption{padding:10px 14px;background:#fff;font-size:14px;color:var(--text)}
+.video figcaption{padding:12px 16px;font-size:14.5px;color:var(--text)}
+.video figcaption b{color:var(--ink)}
 
 /* latest maid */
-.maid-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font:600 13.5px "Open Sans",sans-serif;color:var(--text);cursor:pointer}
+.chip{min-height:40px;padding:0 15px;border-radius:20px;border:1px solid #CFD7E4;background:#fff;font:600 14px "Open Sans",sans-serif;color:var(--text);cursor:pointer}
 .chip:hover{border-color:var(--blue-brand);color:var(--blue)}
 .chip.nat{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);border-color:#C9D5EA;color:var(--blue)}
 .chip.nat[hidden]{display:none}
 .chip.nat svg{width:12px;height:12px}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.maids{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.maid{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue-brand);border-radius:6px;padding:24px 18px 20px;text-align:center;box-shadow:0 2px 10px rgba(20,30,60,.05)}
-.avatar{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-content:center;font-size:30px;font-weight:700}
-.maid h3{font-size:15px;font-weight:700;text-transform:uppercase;color:var(--blue);letter-spacing:.02em}
-.maid dl{margin:10px 0 12px;font-size:14px;display:grid;grid-template-columns:auto auto;justify-content:center;gap:0 8px}
-.maid dt{color:var(--muted)}
-.maid dd{margin:0;text-align:left;color:var(--ink);font-weight:600}
-.maid a{font-size:14px;font-weight:700;text-decoration:none}
-.maid a:hover{text-decoration:underline}
-.empty{grid-column:1/-1;text-align:center;padding:24px;border:1px dashed var(--line);border-radius:6px}
-.note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.maids{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.maid{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue-brand);border-radius:6px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;padding:18px 18px 0;transition:box-shadow .2s}
+.maid:hover{box-shadow:0 10px 24px rgba(20,30,60,.09)}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-content:center;font-size:19px;font-weight:700}
+.maid h3{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.maid .meta{margin:2px 0 0;font-size:14px;color:var(--text)}
+.tag{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:12px;font-size:12.5px;font-weight:700}
+.tag-Fresh{background:#E3F3EA;color:#17603E}
+.tag-Transfer{background:var(--blue-soft);color:#36539A}
+.tag-Ex-SIN{background:#FAEFDC;color:#7A4E00}
+.maid a{grid-column:1/-1;margin:16px -18px 0;padding:12px 18px;border-top:1px solid var(--line);font-size:14.5px;font-weight:700;text-decoration:none}
+.maid a:hover{background:var(--grey)}
+.empty{grid-column:1/-1;text-align:center;padding:24px;border:1px dashed #CFD7E4;border-radius:6px}
+.note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
 .reg{margin-top:28px}
 
 /* testimonials */
@@ -185,48 +202,67 @@ nav a[aria-current=page]{background:var(--blue);color:#fff}
 .testi-title{align-self:start;border-left:3px solid var(--blue-brand);padding:4px 0 4px 18px}
 .testi-title h2{font-size:clamp(26px,2.6vw,32px);font-weight:700;color:var(--blue)}
 .testi-title p{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:300;color:var(--blue)}
-.quotes{display:grid;gap:18px}
-.quotes figure{margin:0;background:#fff;border-radius:6px;padding:18px 20px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
-.quotes blockquote{margin:0;font-size:15.5px;font-style:italic;color:var(--ink)}
-.quotes figcaption{margin-top:8px;font-size:14px;font-weight:700;color:var(--blue)}
+.quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;align-items:start}
+.quotes figure{margin:0;background:#fff;border-radius:6px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+.quotes blockquote{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink)}
+.quotes figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;font-weight:700;color:var(--ink)}
 .quotes figcaption span{font-weight:400;color:var(--muted)}
 
 /* blog + awards */
-.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
-.posts{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-.post img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
-.post h3{margin-top:12px;font-size:17px;line-height:1.3}
+.ba{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.posts{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.post img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:6px}
+.post h3{margin-top:14px;font-size:18px;line-height:1.3;letter-spacing:-.01em}
 .post h3 a{color:var(--ink);text-decoration:none}
 .post h3 a:hover{color:var(--blue)}
-.post p{margin:8px 0 10px;font-size:14px}
-.post .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
-.post .meta a{font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
-.awards-txt{margin:22px 0 18px;font-size:15px}
-.awards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
-.awards figure{margin:0;border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;justify-items:center;gap:8px;text-align:center;font-size:13px;color:var(--muted)}
-.awards img{max-height:150px;width:auto}
+.post p{margin:8px 0 12px;font-size:14.5px}
+.post .meta{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.post .meta a{font-weight:700;font-size:14px;text-decoration:none}
+.awards-txt{margin:12px 0 22px;font-size:16px}
+.awards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.awards figure{margin:0;border:1px solid var(--line);border-radius:6px;padding:20px 16px 16px;display:grid;justify-items:center;align-content:space-between;gap:12px;text-align:center;font-size:14px;font-weight:600;color:var(--ink)}
+.awards img{max-height:140px;width:auto}
 
-/* contact band + footer */
-.contact-band{background:var(--blue);color:#fff}
-.contact-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-block:26px}
-.contact-band h2{color:#fff;font-size:clamp(22px,2.4vw,28px);font-weight:700}
-footer{background:var(--foot);color:#B8C0CB;font-size:14px}
+/* contact */
+.reach{background:var(--blue);color:#fff}
+.reach-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:28px clamp(32px,5vw,72px);align-items:center;padding-block:clamp(40px,5vw,60px)}
+.reach h2{color:#fff;font-size:clamp(26px,2.8vw,34px);font-weight:300;letter-spacing:-.015em;line-height:1.15}
+.reach h2 b{font-weight:700}
+.reach-copy p{margin:12px 0 0;color:#F2F5FB;font-size:16px;max-width:44ch}
+.reach .acts{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.cinfo{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.28);border-radius:6px;overflow:hidden}
+.cinfo>div{padding:18px 22px;background:var(--blue)}
+.cinfo>div:first-child{grid-column:1/-1}
+.cinfo dt{font-size:13px;font-weight:700;color:#FFFFFF;margin-bottom:6px}
+.cinfo dd{margin:0;font-size:15px;line-height:1.55;color:#fff}
+.cinfo a{color:#fff;font-weight:700;text-underline-offset:.2em}
+.cinfo a:hover{color:#fff;text-decoration-thickness:2px}
+
+/* footer */
+footer{background:var(--foot);color:#B8C0CB;font-size:14.5px}
 footer a{color:#D8DEE6;text-decoration:none}
 footer a:hover{color:#fff;text-decoration:underline}
-.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:clamp(24px,4vw,48px);padding-block:clamp(40px,5vw,60px)}
-footer h3{color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.fbrand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;padding-block:32px 28px;border-bottom:1px solid #2E353D}
+.flogo{display:inline-flex;align-items:center;gap:16px;text-decoration:none}
+.flogo:hover{text-decoration:none}
+.flogo .tile{background:#fff;border-radius:6px;padding:8px 12px;display:grid;place-content:center}
+.flogo img{height:52px;width:auto}
+.flogo strong{display:block;color:#fff;font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.flogo small{display:block;color:#B8C0CB;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:clamp(24px,4vw,48px);padding-block:clamp(32px,4vw,44px)}
+footer h3{color:#fff;font-size:15px;font-weight:700;margin-bottom:12px}
 footer p{margin:0 0 10px}
 .links{list-style:none;margin:0;padding:0}
 .links li{border-bottom:1px solid #2E353D;padding:7px 0}
 .links li::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;background:var(--blue-brand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3l7 7-7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3l7 7-7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat}
 .go::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:5px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3l7 7-7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3l7 7-7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat;vertical-align:-.02em}
-.social{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
-.social svg{width:22px;height:22px}
-.contact-band .acts{display:flex;flex-wrap:wrap;gap:10px}
+.social{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #3A424C;border-radius:6px}
+.social:hover{border-color:#8A939F;text-decoration:none!important}
+.social svg{width:20px;height:20px}
 .contact dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
 .contact dt{color:#8A939F}
 .contact dd{margin:0;color:#D8DEE6}
-.legal{background:var(--foot-2);font-size:13px;color:#8A939F}
+.legal{background:var(--foot-2);font-size:13.5px;color:#8A939F}
 .legal .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-block:16px}
 
 @media (max-width:1080px){
@@ -239,9 +275,10 @@ footer p{margin:0 0 10px}
 }
 @media (max-width:860px){
   .hero-grid{grid-template-columns:minmax(0,1fr)}
-  .train-grid,.ba,.testi,.foot-grid{grid-template-columns:minmax(0,1fr)}
+  .train-grid,.ba,.testi,.foot-grid,.reach-grid,.more-svc{grid-template-columns:minmax(0,1fr)}
   .testi{padding:22px 18px}
-  .more-svc ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .uc-card{grid-template-columns:minmax(0,1fr) auto}
+  .uc-card .btn{grid-column:1/-1;justify-self:start}
 }
 @media (max-width:560px){
   .finder-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -251,25 +288,24 @@ footer p{margin:0 0 10px}
   .mosaic figcaption{font-size:11.5px;left:6px;bottom:6px;padding:3px 7px}
   .slider-in{border-radius:14px}
   body{font-size:15.5px}
-  .svc-grid,.posts,.more-svc ul{grid-template-columns:minmax(0,1fr)}
+  .svc-grid,.posts,.more-svc ul,.maids,.quotes,.cinfo{grid-template-columns:minmax(0,1fr)}
   .maids{gap:12px}
-  .maid{padding:18px 10px 16px}
-  .avatar{width:64px;height:64px;font-size:22px;margin-bottom:10px}
-  .maid h3{font-size:13.5px}
-  .maid dl{font-size:13px;grid-template-columns:auto;justify-items:center;gap:0}
-  .maid dt{display:none}
+  .uc-card{grid-template-columns:minmax(0,1fr)}
+  .uc-price{justify-items:start;padding-left:0;border-left:0}
+  .uc-card .btn{width:100%}
+  .fbrand{padding-block:26px 22px}
   .legal .wrap{flex-direction:column;text-align:left}
   .logo img{height:50px}
   .topbar .wrap{justify-content:center}
-  .step{grid-template-columns:84px minmax(0,1fr)}
-  .step .ph{width:84px;height:84px}
-  .step .txt{margin-left:18px}
-  .step .txt::before{left:-20px;width:18px}
+  .step{grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+  .step .ph{width:72px;height:72px}
+  .steps::before{left:35px;top:36px;bottom:36px}
+  .step .txt b{font-size:17px}
   .arrow{display:none}
   .slider-ctl{position:static;padding:10px 0 4px}
   .dot::before{border-color:var(--blue-brand);box-shadow:none;background:#fff}
   .dot[aria-current=true]::before{background:var(--blue-brand)}
-  .band-row .btn,.contact-band .btn{width:100%}
+  .band-row .btn,.reach .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -355,36 +391,37 @@ footer p{margin:0 0 10px}
   </div>
 </section>
 
-<div class="wrap cta-wrap">
-  <div class="band"><div class="band-row">
-    <p data-cms="tagline">At UC Cleaning, our trained cleaning professionals can thoroughly and quickly clean up your home based on your requirements. <b>From only $18/hr.</b></p>
-    <a class="btn btn-light" href="#contact">Hire now</a>
+<section class="uc" aria-labelledby="uc-t">
+  <div class="wrap"><div class="uc-card">
+    <div><h2 id="uc-t">UC Cleaning</h2><p data-cms="tagline">Our trained cleaning professionals clean your home thoroughly and quickly, based on your requirements.</p></div>
+    <p class="uc-price"><span class="uc-from">Part-time cleaning from</span><span class="uc-amt">$18<small>/hr</small></span></p>
+    <a class="btn btn-light" href="#contact">Hire a cleaner</a>
   </div></div>
-</div>
+</section>
 
 <section class="sec" id="services" aria-labelledby="svc-t">
   <div class="wrap">
-    <h2 class="title" id="svc-t">Our <b>Services</b></h2>
+    <div class="sec-head"><div><h2 class="title" id="svc-t">Our <b>Services</b></h2><p class="sub">Helpers, home cleaning and aircon care, all handled from one office in Katong.</p></div></div>
     <div class="svc-grid">
       <article class="svc">
         <img src="assets/img/training-4.webp" alt="Helpers in a classroom lesson at the training centre" width="1400" height="933">
-        <div class="svc-body"><h3>Maid Agency</h3><p>United Channel is the No. 1 maid specialist in Singapore, one of the reputable and fast-growing major players in the industry.</p><a class="more go" href="#maids">Search maids</a></div>
+        <div class="svc-body"><h3>Maid agency</h3><p>United Channel is the No. 1 maid specialist in Singapore, one of the reputable and fast-growing major players in the industry.</p><a class="more go" href="#maids">Search maids</a></div>
       </article>
       <article class="svc">
         <img src="assets/img/banner-long-term-cleaning.webp" alt="Cleaner holding a basket of cleaning supplies" width="1920" height="600" style="object-position:100% 30%">
-        <div class="svc-body"><h3>Contracted Cleaning</h3><p>Residential cleaning for HDB, condos and landed homes, plus office, contractual and ad-hoc cleaning.</p><a class="more go" href="#contact">Get a quote</a></div>
+        <div class="svc-body"><h3>Contracted cleaning</h3><p>Residential cleaning for HDB, condos and landed homes, plus office, contractual and ad-hoc cleaning.</p><a class="more go" href="#contact">Get a quote</a></div>
       </article>
       <article class="svc">
         <img src="assets/img/training-5.webp" alt="A cleaner vacuuming a room" width="1400" height="933">
-        <div class="svc-body"><h3>Part Time Cleaning</h3><p>We keep a standard for cleaning and go beyond it. Customer satisfaction is one of our core values.</p><p class="price">From $18/hr</p><a class="more go" href="#contact">Book a cleaner</a></div>
+        <div class="svc-body"><h3>Part-time cleaning</h3><p>We keep a standard for cleaning and go beyond it. Customer satisfaction is one of our core values.</p><p class="price">From $18/hr</p><a class="more go" href="#contact">Book a cleaner</a></div>
       </article>
       <article class="svc">
         <img src="assets/img/aircon-1.webp" alt="Technician testing an aircon fan coil" width="640" height="480">
-        <div class="svc-body"><h3>Aircon Servicing</h3><p>General cleaning, chemical wash for all models, installation and replacement, maintenance and repair.</p><a class="more go" href="#contact">Book a technician</a></div>
+        <div class="svc-body"><h3>Aircon servicing</h3><p>General cleaning, chemical wash for all models, installation and replacement, maintenance and repair.</p><a class="more go" href="#contact">Book a technician</a></div>
       </article>
     </div>
     <div class="more-svc">
-      <h3>Helper services at our office</h3>
+      <div><h3>Helper services at our office</h3><p class="more-sub">The paperwork and support we handle for employers at our Katong counter.</p></div>
       <ul>
         <li><a href="#contact">Recruitment</a></li>
         <li><a href="#contact">New Maid Transfer Application</a></li>
@@ -405,18 +442,18 @@ footer p{margin:0 0 10px}
 
 <section class="sec train" id="about" aria-labelledby="tr-t">
   <div class="wrap">
-    <h2 class="title" id="tr-t"><b>Dedicated</b> Training Centre</h2>
+    <div class="sec-head"><div><h2 class="title" id="tr-t"><b>Dedicated</b> Training Centre</h2><p class="sub">Every helper goes through three stages before she joins your household.</p></div></div>
     <div class="train-grid">
       <ol class="steps">
-        <li class="step"><div class="ph"><img src="assets/img/training-4.webp" alt="Helpers in a classroom lesson" width="1400" height="933"></div><div class="txt"><b>Before deployment</b>Foreign domestic workers under United Channel are given sufficient training to prepare them before deployment. Even before reaching Singapore, they are trained in their native country.</div></li>
-        <li class="step"><div class="ph"><img src="assets/img/training-1.webp" alt="Helpers practising ironing" width="1400" height="933"></div><div class="txt"><b>On arrival in Singapore</b>Additional training is held at our training centres to refresh and ensure the standard of our foreign domestic workers.</div></li>
-        <li class="step"><div class="ph"><img src="assets/img/training-2.webp" alt="A helper practising elderly care with a wheelchair" width="1400" height="933"></div><div class="txt"><b>Assessed and matched</b>Trainers assess each helper. Based on their reports, our staff can better advise employers and match the helper who best suits your requirements.</div></li>
+        <li class="step"><div class="ph"><img src="assets/img/training-4.webp" alt="Helpers in a classroom lesson" width="1400" height="933"></div><div class="txt"><b><span class="num">01</span>Before deployment</b>Foreign domestic workers under United Channel are given sufficient training to prepare them before deployment. Even before reaching Singapore, they are trained in their native country.</div></li>
+        <li class="step"><div class="ph"><img src="assets/img/training-1.webp" alt="Helpers practising ironing" width="1400" height="933"></div><div class="txt"><b><span class="num">02</span>On arrival in Singapore</b>Additional training is held at our training centres to refresh and ensure the standard of our foreign domestic workers.</div></li>
+        <li class="step"><div class="ph"><img src="assets/img/training-2.webp" alt="A helper practising elderly care with a wheelchair" width="1400" height="933"></div><div class="txt"><b><span class="num">03</span>Assessed and matched</b>Trainers assess each helper. Based on their reports, our staff can better advise employers and match the helper who best suits your requirements.</div></li>
       </ol>
       <figure class="video">
         <video controls preload="none" playsinline poster="assets/img/training-5.webp" width="1280" height="720">
           <source src="assets/video/training-of-maids.mp4" type="video/mp4">
         </video>
-        <figcaption>United Channel Employment Agency: training of maids (2:17)</figcaption>
+        <figcaption><b>Inside our training centre</b> · 2 min 17 s</figcaption>
       </figure>
     </div>
   </div>
@@ -424,8 +461,8 @@ footer p{margin:0 0 10px}
 
 <section class="sec" id="maids" aria-labelledby="m-t">
   <div class="wrap">
-    <div class="maid-head">
-      <h2 class="title" id="m-t">Our <b>Latest Maid</b></h2>
+    <div class="sec-head">
+      <div><h2 class="title" id="m-t">Our <b>Latest Maid</b></h2><p class="sub">Filter by status here, or use Find a helper at the top of the page.</p></div>
       <div class="chips" role="group" aria-label="Filter by status">
         <button class="chip" type="button" data-st="" aria-pressed="true">All</button>
         <button class="chip" type="button" data-st="Fresh" aria-pressed="false">Fresh</button>
@@ -438,7 +475,7 @@ footer p{margin:0 0 10px}
     <p class="note">Sample profiles for this preview. The live site will show real profiles from the maid database.</p>
     <div class="band reg" id="register"><div class="band-row">
       <p>Register as a member to view profile details of our maids.</p>
-      <a class="btn btn-light" href="#contact">Register now</a>
+      <a class="btn btn-light" href="#contact">Register as a member</a>
     </div></div>
   </div>
 </section>
@@ -446,7 +483,7 @@ footer p{margin:0 0 10px}
 <section class="sec" id="testimonials" aria-labelledby="t-t" style="padding-top:0">
   <div class="wrap">
     <div class="testi">
-      <div class="testi-title"><h2 id="t-t">Testimonials</h2><p>From Satisfied Clients</p></div>
+      <div class="testi-title"><h2 id="t-t">Testimonials</h2><p>From satisfied clients</p></div>
       <div class="quotes">
         <figure>
           <blockquote>“I am very pleased with my Myanmar helper. She’s doing well in my house and I have also recommended many friends and relatives to United Channel.”</blockquote>
@@ -482,7 +519,7 @@ footer p{margin:0 0 10px}
     </div>
     <div id="awards">
       <h2 class="title">Awards</h2>
-      <p class="awards-txt">With our excellent services, we have been given awards such as:</p>
+      <p class="awards-txt">Recognised for our service to Singapore households.</p>
       <div class="awards">
         <figure><img src="assets/img/award-singapore-brands-2012.png" alt="Singapore Brands 2012/2013 certificate presented to United Channel Employment Agency Pte Ltd" width="250" height="186"><figcaption>Singapore Brands 2012/2013</figcaption></figure>
         <figure><img src="assets/img/award-asia-pacific-brands-2012.png" alt="2012 Asia Pacific Brands Award medal" width="241" height="197"><figcaption>Asia Pacific Brands Award 2012</figcaption></figure>
@@ -491,21 +528,32 @@ footer p{margin:0 0 10px}
   </div>
 </section>
 
-<section class="contact-band" id="contact" aria-labelledby="c-t">
-  <div class="wrap">
-    <h2 id="c-t">Contact The #1 Singapore Maid Agency</h2>
-    <div class="acts"><a class="btn btn-light" href="tel:+6563448807">Call 6344 8807</a><a class="btn btn-dark" href="https://wa.me/6592300333">WhatsApp 9230 0333</a></div>
+<section class="reach" id="contact" aria-labelledby="c-t">
+  <div class="wrap reach-grid">
+    <div class="reach-copy">
+      <h2 id="c-t">Contact the <b>No. 1 Singapore maid agency</b></h2>
+      <p>Visit our office at Katong Shopping Centre, or call or WhatsApp us. We will help you find the right helper.</p>
+      <div class="acts"><a class="btn btn-light" href="tel:+6563448807">Call 6344 8807</a><a class="btn btn-dark" href="https://wa.me/6592300333">WhatsApp 9230 0333</a></div>
+    </div>
+    <dl class="cinfo">
+      <div><dt>Visit</dt><dd>#01-23/24/25 Katong Shopping Centre, 865 Mountbatten Road, Singapore 437844<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Katong+Shopping+Centre+865+Mountbatten+Road+Singapore+437844">Get directions</a></dd></div>
+      <div><dt>Call</dt><dd><a href="tel:+6563448807">6344 8807</a> · <a href="tel:+6563450806">6345 0806</a><br><a href="tel:+6597371024">9737 1024</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:unitedes@singnet.com.sg">unitedes@<wbr>singnet.com.sg</a></dd></div>
+    </dl>
   </div>
 </section>
 </main>
 
 <footer>
+  <div class="wrap"><div class="fbrand">
+    <a class="flogo" href="#top"><span class="tile"><img src="assets/img/logo.png" alt="" width="180" height="131"></span><span><strong>United Channel</strong><small>Employment Agency Pte Ltd · Since 2007</small></span></a>
+    <a class="social" href="https://www.facebook.com/unitedchannel/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>Follow us on Facebook</a>
+  </div></div>
   <div class="wrap foot-grid">
     <div>
       <h3>Maid Agency Singapore</h3>
       <p>Founded in 2007, United Channel has been growing steadily over the years to become one of the major players in the industry. Our main objective is to help working Singaporeans with their household chores.</p>
       <p>Licence No. 07C4306<br>Licence No. 11C4954</p>
-      <a class="social" href="https://www.facebook.com/unitedchannel/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>United Channel on Facebook</a>
     </div>
     <div>
       <h3>Quick Links</h3>
@@ -579,8 +627,7 @@ footer p{margin:0 0 10px}
     const rows = maids.filter(m => (!st || m.st === st) && (!nat || m.nat === nat));
     list.innerHTML = rows.length ? rows.map(m => `<li class="maid">
         <div class="avatar" aria-hidden="true">${esc(m.n.split(' ').map(w => w[0]).join('').slice(0,2))}</div>
-        <h3>${esc(m.n)}</h3>
-        <dl><dt>Status:</dt><dd>${esc(m.st)}</dd><dt>Age:</dt><dd>${m.age} yrs</dd><dt>Nationality:</dt><dd>${esc(m.nat)}</dd></dl>
+        <div><h3>${esc(m.n)}</h3><p class="meta">${m.age} yrs · ${esc(m.nat)}</p><span class="tag tag-${esc(m.st)}">${esc(m.st)}</span></div>
         <a class="go" href="#register">View full profile</a></li>`).join('')
       : `<li class="empty">No sample profiles match this search. Call 6344 8807 and we will find one for you.</li>`;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.st === st)));
