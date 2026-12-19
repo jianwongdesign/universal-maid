@@ -29,7 +29,7 @@ Employers browse maid profiles (status, age, nationality, basic salary; full det
 
 ## Brand Commitments
 - Name: United Channel Employment Agency (short: United Channel; cleaning arm: UC Cleaning). Existing logo: wp-content/uploads/2020/09/united_channel_logo-min.png on the live site.
-- Visual identity is open for replacement (revamp).
+- Colour (user decision, 2026-12-19): use the original website's brand blue (live site #5577C1 / logo blue #395FBA, with light sky blue). It replaced an earlier red-and-yellow palette; the signboard design world stays.
 
 ## Evidence on Hand
 Confirmed usable as-is (user, 2026-12-19):

@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>United Channel revamp · Site manager</title>
 <meta name="claude:search" content="A WordPress-style site manager previewing the revamped homepage of a Singapore maid agency. You can edit homepage text and watch the live preview update, switch between desktop, tablet and phone widths, and browse the planned page list and site audit. Dark admin sidebar with a page editor beside a framed website preview, like a CMS dashboard.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light;--bar:#1d2327;--side:#1d2327;--side-hi:#2c3338;--accent:#B80D29;--blue:#2271b1;--bg:#f0f0f1;--card:#fff;--ink:#1d2327;--muted:#50575e;--line:#dcdcde;--ok:#00a32a;--warn:#dba617;--bad:#d63638}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/AtkinsonHyperlegible-normal-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/AtkinsonHyperlegible-normal-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bar:#1d2327;--side:#1d2327;--side-hi:#2c3338;--accent:#3D60B3;--blue:#2271b1;--bg:#f0f0f1;--card:#fff;--ink:#1d2327;--muted:#50575e;--line:#dcdcde;--ok:#00a32a;--warn:#dba617;--bad:#d63638}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Atkinson Hyperlegible",-apple-system,system-ui,sans-serif;overflow-x:clip}
-::selection{background:#ffd400;color:#17130f}
+::selection{background:#D3E5F5;color:#141B2B}
 a{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .top{height:44px;background:var(--bar);color:#f0f0f1;display:flex;align-items:center;gap:18px;padding:0 14px;font-size:14px;position:sticky;top:0;z-index:5}
-.top .mark{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#ffd400;display:grid;place-content:center;font-weight:700;font-size:12px}
+.top .mark{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-content:center;font-weight:700;font-size:12px}
 .top b{font-weight:700}
 .top .sp{flex:1}
-.top .pill{background:#ffd400;color:#17130f;font-weight:700;font-size:12px;padding:3px 9px;border-radius:10px}
+.top .pill{background:#D3E5F5;color:#141B2B;font-weight:700;font-size:12px;padding:3px 9px;border-radius:10px}
 .app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh - 44px)}
 .side{background:var(--side);color:#c3c4c7;padding:10px 0}
 .side a{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#f0f0f1;text-decoration:none;font-size:14px;border-left:4px solid transparent}
@@ -142,7 +143,7 @@ h1{font-size:23px;font-weight:400;margin:0 0 4px}
             <div class="in">
               <dl class="status">
                 <dt>Status</dt><dd>Revamp draft v1</dd>
-                <dt>Design</dt><dd>The Stall Signboard</dd>
+                <dt>Design</dt><dd>The Stall Signboard (brand blue)</dd>
                 <dt>Replaces</dt><dd><code>/</code> and <code>/maid-agency-singapore/</code></dd>
                 <dt>Updated</dt><dd>19 Dec 2026</dd>
               </dl>

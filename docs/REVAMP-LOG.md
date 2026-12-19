@@ -2,6 +2,11 @@
 
 Add the newest entry at the top. Record decisions, page merges and removals, redirects, and design or content updates.
 
+## 2026-12-19: Colour back to the original brand blue (v1.2)
+- Client decision: use the current website's brand blue (#5577C1, from the logo) instead of red and yellow. The signboard layout stays the same.
+- New palette: signboard #3D60B3 (logo blue, slightly deeper so white text is readable) with a #5577C1 glow, sky blue #D3E5F5 page ground, navy ink #141B2B. The aircon stall moved to teal because blue now belongs to the brand.
+- Before that, design review fixes (v1.1): helper profiles as queue tickets, self-hosted fonts, a flickering sign power-on, an honest price list (only $18/hr is priced), and mobile spacing fixes. The independent reviewer passed them.
+
 ## 2026-12-19: Homepage v1 and site manager preview
 - Built the revamped homepage (`site/home.html`) in the "Stall Signboard" direction: a lit red signboard (United Channel · Est. 2007 · #01-23 Katong), with a yellow menu board taken from the training centre's own wall colour. Item 01 "Find a helper" has a working filter.
 - Sections: the counter's service list, 5 hiring steps as queue tickets, the training centre with real photos, sample helper profiles, aircon and cleaning as neighbouring stalls, 2 real testimonials, and contact details with licence numbers.

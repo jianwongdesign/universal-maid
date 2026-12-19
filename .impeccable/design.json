@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T21:00:00+08:00",
+  "title": "Design System: United Channel Employment Agency",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Signboard Blue",
+        "canonical": "oklch(50.7% 0.138 264.7)",
+        "tonalRamp": [
+          "#010727",
+          "#0A1C4F",
+          "#19347A",
+          "#2E4FA1",
+          "#496DC1",
+          "#698DDB",
+          "#9DB7ED",
+          "#E7EFFF"
+        ]
+      },
+      "brand-deep": {
+        "role": "primary",
+        "displayName": "Lightbox Frame Blue",
+        "canonical": "oklch(38.2% 0.116 264.7)",
+        "tonalRamp": [
+          "#020823",
+          "#0D1E48",
+          "#1E3670",
+          "#345195",
+          "#4F6FB5",
+          "#6F8ECF",
+          "#A1B7E5",
+          "#E7EFFF"
+        ]
+      },
+      "brand-glow": {
+        "role": "primary",
+        "displayName": "Backlight Blue",
+        "canonical": "oklch(57.8% 0.121 264.3)",
+        "tonalRamp": [
+          "#020824",
+          "#0C1E49",
+          "#1D3672",
+          "#325198",
+          "#4D6FB8",
+          "#6D8ED2",
+          "#A0B7E7",
+          "#E7EFFE"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky Vinyl",
+        "canonical": "oklch(91.3% 0.029 244.9)",
+        "tonalRamp": [
+          "#060C11",
+          "#19232B",
+          "#2F3C48",
+          "#485765",
+          "#647482",
+          "#82919E",
+          "#AEB9C2",
+          "#EBEFF2"
+        ]
+      },
+      "sky-deep": {
+        "role": "secondary",
+        "displayName": "Deep Sky",
+        "canonical": "oklch(82.8% 0.057 246.1)",
+        "tonalRamp": [
+          "#030C16",
+          "#102334",
+          "#233D54",
+          "#3A5873",
+          "#567591",
+          "#7693AD",
+          "#A6BACC",
+          "#E9EFF6"
+        ]
+      },
+      "teal": {
+        "role": "tertiary",
+        "displayName": "Aircon Stall Teal",
+        "canonical": "oklch(49.4% 0.082 208.5)",
+        "tonalRamp": [
+          "#000E11",
+          "#00272D",
+          "#02434B",
+          "#06616B",
+          "#287F8B",
+          "#549CA7",
+          "#93C1C8",
+          "#E3F2F4"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Cleaning Stall Green",
+        "canonical": "oklch(46.9% 0.096 164.1)",
+        "tonalRamp": [
+          "#000F08",
+          "#00291B",
+          "#014630",
+          "#006547",
+          "#2F8363",
+          "#59A081",
+          "#96C4AE",
+          "#E4F3EB"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Counter Ink",
+        "canonical": "oklch(22.4% 0.033 265.7)",
+        "tonalRamp": [
+          "#080B12",
+          "#1C222D",
+          "#333A4A",
+          "#4C5568",
+          "#687286",
+          "#868FA2",
+          "#B1B7C5",
+          "#ECEEF3"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Menu Ink Soft",
+        "canonical": "oklch(40.8% 0.040 262.4)",
+        "tonalRamp": [
+          "#070B14",
+          "#1A222F",
+          "#303B4E",
+          "#49566C",
+          "#65728A",
+          "#8390A6",
+          "#AFB8C7",
+          "#EBEFF4"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Lightbox White",
+        "canonical": "oklch(99.4% 0.003 264.5)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#212223",
+          "#3A3A3C",
+          "#545557",
+          "#717173",
+          "#8E8F91",
+          "#B7B7B8",
+          "#EEEEEF"
+        ]
+      },
+      "note-on-ink": {
+        "role": "neutral",
+        "displayName": "Note Grey",
+        "canonical": "oklch(84.6% 0.025 259.8)",
+        "tonalRamp": [
+          "#080B10",
+          "#1D222A",
+          "#343B46",
+          "#4D5663",
+          "#697280",
+          "#87909D",
+          "#B2B8C1",
+          "#ECEFF2"
+        ]
+      },
+      "lede-on-ink": {
+        "role": "neutral",
+        "displayName": "Lede Mist",
+        "canonical": "oklch(92.9% 0.015 260.7)",
+        "tonalRamp": [
+          "#090B0E",
+          "#1F2227",
+          "#373B42",
+          "#51565E",
+          "#6D727B",
+          "#8A8F98",
+          "#B4B7BD",
+          "#EDEEF0"
+        ]
+      },
+      "caption-on-brand": {
+        "role": "neutral",
+        "displayName": "Caption Mist",
+        "canonical": "oklch(92.2% 0.024 259.8)",
+        "tonalRamp": [
+          "#080B10",
+          "#1D222A",
+          "#343B46",
+          "#4D5663",
+          "#697280",
+          "#87909D",
+          "#B2B8C1",
+          "#ECEEF2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Signboard",
+        "purpose": "The signboard name only."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "One per section band, uppercase."
+      },
+      "title": {
+        "displayName": "Tile Title",
+        "purpose": "Signature menu tile, stall signs, helper names."
+      },
+      "numeral": {
+        "displayName": "Printed Numeral",
+        "purpose": "Licences, unit, phones, year, prices, ticket numbers; tabular figures."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; 16px under 640px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and tags."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Painted button lettering, uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "board-frame",
+        "value": "inset 0 0 0 10px #233E80, inset 0 0 0 12px #0f1d42",
+        "purpose": "Signboard metal frame."
+      },
+      {
+        "name": "paper-on-board",
+        "value": "0 14px 30px rgba(20,45,100,.28)",
+        "purpose": "Signature tile on the sky board; stalls use 0 14px 28px at .25."
+      },
+      {
+        "name": "brand-cast-lift",
+        "value": "0 6px 14px rgba(35,62,128,.32)",
+        "purpose": "Primary buttons at rest; 0 10px 20px on hover, 0 3px 8px on press; sticker 0 10px 22px at .3."
+      },
+      {
+        "name": "plate",
+        "value": "0 6px 14px rgba(10,25,60,.35)",
+        "purpose": "Unit plate on the signboard; roundel 0 10px 24px at .4."
+      },
+      {
+        "name": "signboard-name-drop",
+        "value": "text-shadow: 0 8px 20px rgba(10,25,60,.4)",
+        "purpose": "The single soft drop under the signboard name; no zero-offset glow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quint",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Button lift, 150ms."
+      },
+      {
+        "name": "tube-strike",
+        "value": "1.1s steps(1,end), once on load",
+        "purpose": "Signboard power-on flicker of backlight brightness and lettering colour; skipped under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1080px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Signboard Blue painted button with sky display lettering; the main action on sky and brand grounds.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Show helpers</a>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:4px;background:var(--brand);color:var(--sky);font:900 21px var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 14px rgba(35,62,128,.32);transition:transform .15s cubic-bezier(.16,1,.3,1),box-shadow .15s}.ds-btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(35,62,128,.34)}.ds-btn:active{transform:translateY(1px);box-shadow:0 3px 8px rgba(35,62,128,.3)}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Sky Button",
+      "kind": "button",
+      "refersTo": "button-sky",
+      "description": "Sky button with ink lettering for ink bands.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-btn-y\" href=\"#\">Get directions</a></div>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-band{background:var(--ink);padding:20px}.ds-btn-y{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:4px;background:var(--sky);color:var(--ink);font:900 21px var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s cubic-bezier(.16,1,.3,1)}.ds-btn-y:hover{transform:translateY(-1px)}.ds-btn-y:focus-visible{outline:3px solid var(--sky);outline-offset:3px}"
+    },
+    {
+      "name": "Select Field",
+      "kind": "input",
+      "refersTo": "select-field",
+      "description": "Restyled native select on the sky board with an ink border.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-nat\">Nationality</label><select id=\"ds-nat\" class=\"ds-select\"><option>Any</option><option>Myanmar</option><option>Indonesian</option><option>Filipino</option></select></div>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-field{font-family:var(--body);color:var(--ink);max-width:220px}.ds-field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.ds-select{width:100%;font:16px var(--body);color:var(--ink);background:var(--sky) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141B2B' stroke-width='2.4'/%3E%3C/svg%3E\") no-repeat right 12px center;border:2px solid var(--ink);border-radius:4px;height:48px;padding:0 36px 0 12px;appearance:none;cursor:pointer}.ds-select:hover{background-color:#e3eefa}.ds-select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Nav Rail",
+      "kind": "nav",
+      "refersTo": "signboard nav rail",
+      "description": "The signboard's bottom rail: uppercase display links and a sky CTA block.",
+      "html": "<nav class=\"ds-rail\"><a href=\"#\">Services</a><a href=\"#\">Training centre</a><a href=\"#\">Helpers</a><a href=\"#\">Visit us</a><a class=\"ds-cta\" href=\"#\">Find a helper</a></nav>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-rail{display:flex;flex-wrap:wrap;gap:0 36px;align-items:center;background:var(--brand);border-top:2px solid rgba(211,229,245,.55);padding:0 24px}.ds-rail a{padding:14px 0 16px;font:800 20px var(--display);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--white)}.ds-rail a:hover{color:var(--sky)}.ds-rail a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}.ds-rail .ds-cta{margin-left:auto;color:var(--ink);background:var(--sky);padding:8px 18px 10px;border-radius:2px}.ds-rail .ds-cta:hover{background:var(--white);color:var(--brand)}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill filter on ink bands; pressed state fills sky.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Fresh</button><button class=\"ds-chip\" aria-pressed=\"false\">Transfer</button></div>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-chips{display:flex;gap:8px;background:var(--ink);padding:16px}.ds-chip{height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--white);background:transparent;color:var(--white);font:700 15px var(--body);cursor:pointer}.ds-chip:hover{background:rgba(211,229,245,.18)}.ds-chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--ink)}.ds-chip:focus-visible{outline:3px solid var(--sky);outline-offset:3px}"
+    },
+    {
+      "name": "Queue Ticket",
+      "kind": "card",
+      "refersTo": "queue-ticket",
+      "description": "Notched paper stub with 'No.' and a blue tabular numeral; used for MOM steps and sample helper profiles.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-ticket\"><div class=\"ds-q\"><small>No.</small><span>2</span></div><h3>Work permit application</h3><p>We file with MOM. Once approved, the hire is set.</p><span class=\"ds-who\">Our counter</span></div></div>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-wrap{background:var(--ink);padding:20px}.ds-ticket{max-width:240px;background:var(--white);color:var(--ink);font-family:var(--body);border-radius:6px;padding:18px 18px 20px;-webkit-mask:radial-gradient(circle 9px at 0 64px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 64px,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 64px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 64px,#0000 98%,#000) right/51% 100% no-repeat}.ds-q{display:flex;align-items:baseline;gap:4px;height:48px;border-bottom:2px dashed #9fb3cc;padding-bottom:10px;margin-bottom:14px}.ds-q small{font-size:15px;font-weight:700;color:var(--ink-soft)}.ds-q span{font:800 40px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--brand)}.ds-ticket h3{margin:0 0 6px;font-size:18px;line-height:1.25}.ds-ticket p{margin:0;font-size:15px;color:var(--ink-soft)}.ds-who{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;padding:3px 8px;border-radius:3px;background:var(--sky)}"
+    },
+    {
+      "name": "Menu-board Rows",
+      "kind": "custom",
+      "refersTo": "menu-board rows",
+      "description": "Numbered service rows; dotted leader and price only on a priced row.",
+      "html": "<ol class=\"ds-rows\"><li><span class=\"c\">04</span><span class=\"t\">Work permit</span><span class=\"d\">Renewal and cancellation with MOM.</span></li><li class=\"priced\"><span class=\"c\">08</span><span class=\"t\">Part-time cleaning</span><span class=\"p\">from $18/hr</span><span class=\"d\">One-time or regular, by UC Cleaning.</span></li></ol>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-rows{list-style:none;margin:0;padding:12px 16px;background:var(--sky);color:var(--ink);font:17px/1.55 var(--body);border-top:3px solid var(--ink)}.ds-rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1.5px solid rgba(20,27,43,.85)}.ds-rows .c{font:900 22px var(--display);color:var(--brand);font-variant-numeric:tabular-nums;width:2ch}.ds-rows .t{font-weight:700;display:flex;gap:10px;grid-column:2/-1}.ds-rows .priced .t{grid-column:auto}.ds-rows .priced .t::after{content:'';flex:1;border-bottom:2px dotted var(--ink-soft);transform:translateY(-4px);min-width:20px}.ds-rows .p{font:800 20px var(--display);white-space:nowrap}.ds-rows .d{grid-column:2/-1;font-size:15px;color:var(--ink-soft)}"
+    },
+    {
+      "name": "Signboard Lockup",
+      "kind": "custom",
+      "refersTo": "signboard, est-roundel, unit-plate",
+      "description": "Blue lightbox with framed edge, live-site-blue backlight, flat sky lettering with one soft drop, Est. roundel and unit plate.",
+      "html": "<div class=\"ds-board\"><p class=\"ds-name\">United Channel</p><div class=\"ds-est\"><small>Est.</small><span>2007</span></div><div class=\"ds-unit\"><span>#01-23/24/25</span><small>Katong Shopping Centre</small></div></div>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-board{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:28px 32px;background:radial-gradient(120% 90% at 50% 40%,var(--brand-glow) 0%,var(--brand) 55%,#2E4E9E 100%);box-shadow:inset 0 0 0 10px var(--brand-deep),inset 0 0 0 12px #0f1d42}.ds-name{margin:0;flex:1 1 auto;font:900 64px/.84 var(--display);text-transform:uppercase;color:var(--sky);text-shadow:0 8px 20px rgba(10,25,60,.4)}.ds-est{width:112px;aspect-ratio:1;border-radius:50%;background:var(--sky);color:var(--brand);display:grid;place-content:center;text-align:center;box-shadow:0 0 0 4px var(--brand),0 0 0 7px var(--sky),0 10px 24px rgba(10,25,60,.4)}.ds-est small{font:700 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}.ds-est span{font:800 38px/.9 var(--display);font-variant-numeric:tabular-nums}.ds-unit{background:var(--white);color:var(--ink);padding:10px 14px 9px;border-radius:3px;text-align:right;font:13px/1.2 var(--body);box-shadow:0 6px 14px rgba(10,25,60,.35)}.ds-unit span{display:block;font:800 30px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--brand)}"
+    },
+    {
+      "name": "Stall Sign",
+      "kind": "card",
+      "refersTo": "stall-sign-aircon",
+      "description": "Neighbouring-stall lightbox in its own colour; teal for aircon, green for cleaning.",
+      "html": "<div class=\"ds-stall\"><div class=\"ds-sign\"><h3>Aircon servicing</h3><p>For HDB, condo and landed homes.</p></div></div>",
+      "css": ":host{--brand:#3D60B3;--brand-deep:#233E80;--brand-glow:#5577C1;--sky:#D3E5F5;--sky-deep:#A9CBEA;--ink:#141B2B;--ink-soft:#3E4A60;--white:#FCFDFF;--teal:#0E6E7A;--green:#0D6B4C;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif} .ds-stall{max-width:420px;border-radius:6px;overflow:hidden;background:var(--teal);color:var(--white);font-family:var(--body);box-shadow:0 14px 28px rgba(20,45,100,.25)}.ds-sign{position:relative;padding:22px 28px 18px;background:radial-gradient(120% 120% at 50% 30%,#127C89,var(--teal));box-shadow:inset 0 0 0 6px rgba(0,0,0,.28),inset 0 0 0 8px rgba(0,0,0,.5)}.ds-sign h3{margin:0;font:900 40px/.95 var(--display);text-transform:uppercase}.ds-sign p{margin:6px 0 0;color:#FFFFFF}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stall Signboard",
+    "overview": "United Channel is drawn as Katong's most trusted stall: a blue lightbox signboard with pale sky vinyl lettering across the top, and below it a sky-blue menu board where every service is a numbered item. The blue is the agency's own: the live site's brand blue (#5577C1) burns at the centre of the lightbox, and a deeper cut of the logo blue (#3D60B3) carries every flat fill so white and sky lettering stay legible on it. The page is a shopfront you read from the five-foot way, not a stock-photo hero over service cards. Every fact that a household checks before trusting an agency (licence numbers, the unit number, the phone lines, the year it opened) is set as a big tabular numeral on a ruled line, the way a stall prints its prices.\n\nThe world is bold in colour and calm in structure. Brand blue, sky and near-black navy blocks alternate section by section; inside each block there is one calm column or a plain grid, generous 17px body type, and large tap targets for older employers. The MOM process is told with queue-ticket stubs (take a number, the counter handles the rest). Aircon and cleaning are neighbouring stalls with their own teal and green signboards, clearly secondary to the agency.\n\nDepth is physical and soft: lit acrylic, paper tickets, enamel plates, a sticker slapped on the board. Nothing casts a hard graphic offset shadow. The single moment of motion is the signboard striking on, once.",
+    "keyCharacteristics": [
+      "Brand-blue lightbox signboard header with sky condensed lettering, Est. roundel and unit plate.",
+      "Sky menu-board field as the default page ground, navy ink, cool lightbox white for paper.",
+      "Numbered menu rows; numerals everywhere are tabular display figures on ruled lines.",
+      "Queue-ticket stubs with a punched notch for steps and helper profiles.",
+      "Teal and green neighbouring stalls for aircon and cleaning.",
+      "One power-on flicker; otherwise still."
+    ],
+    "rules": [
+      {
+        "name": "The Stall Colour Rule",
+        "body": "Teal and green belong to their stalls. They never appear on agency surfaces, and the agency's blue never fills a sister-service stall.",
+        "section": "colors"
+      },
+      {
+        "name": "The Backlight Only Rule",
+        "body": "Backlight Blue (#5577C1) is light, not paint. It glows at the lightbox centre and nowhere else; flat fills behind text use Signboard Blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Band Rhythm Rule",
+        "body": "Full-width sections alternate solid grounds (sky, ink, sky, ink, sky, brand, ink below the brand signboard). Two adjacent sections never share a ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Price Rule",
+        "body": "Every number a visitor might act on (licence, unit, phone, year, price, step) is set in the display face with tabular figures, never in body type.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Vinyl Rule",
+        "body": "Lettering is cut vinyl: flat colour on its ground. The signboard name may carry one soft blurred drop (0 8px 20px rgba(10,25,60,.4)) from the lightbox; no zero-offset glow, and no stacked, extruded or multi-layer text-shadow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heading Stands Alone Rule",
+        "body": "Headings carry no kicker or eyebrow label above them. A section is announced by its own headline; numbering lives in menu codes and ticket stubs, not in labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft Light Rule",
+        "body": "Every shadow has blur. Zero-blur offset shadows (hard graphic drop shadows) are not part of this world. The roundel's zero-blur rings are spread outlines, not offsets.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every licence, unit, phone, year, step and price in Big Shoulders Display with tabular figures on a ruled line.",
+      "Do alternate full-width solid grounds between sections (sky, ink, brand) and keep each section to one calm column or a plain grid.",
+      "Do number services as menu rows with blue two-digit codes, and show a dotted leader only when that row carries a real price.",
+      "Do use queue-ticket stubs (\"No.\" plus a numeral) for sequential steps and for helper profiles.",
+      "Do keep teal for the aircon stall and green for the cleaning stall only.",
+      "Do use Signboard Blue (#3D60B3) for any fill behind text; keep the live-site blue (#5577C1) as backlight only.",
+      "Do label any helper profile that is not a real live listing as sample data, visibly, next to the profiles.",
+      "Do keep body text at 17px (16px on small screens) and tap targets at least 44px."
+    ],
+    "donts": [
+      "Don't price helpers. Helper tickets carry status, nationality, age, experience and care skills; never a salary, fee or price.",
+      "Don't use zero-blur offset shadows; every shadow is soft and tinted to its ground.",
+      "Don't put kicker or eyebrow labels above headings.",
+      "Don't put a zero-offset glow, stacked or extruded text-shadow on lettering; vinyl stays flat.",
+      "Don't fill a sister-service stall in agency blue, or put teal or green on agency surfaces.",
+      "Don't add motion beyond the one signboard power-on, and never run it under reduced motion.",
+      "Don't invent placement counts, ratings, review scores or fee amounts to fill a ruled fact line."
+    ]
+  }
+}
