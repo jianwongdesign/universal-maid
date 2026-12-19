@@ -336,13 +336,75 @@ nav a[aria-current=page]{background:var(--ink)}
 .social{border-radius:999px;border-color:#2F3A58}
 .fbrand,.links li{border-color:#26304A}
 
+/* ---- v3.1 "even younger" layer ---- */
+.hero{background:#fff}
+.hero-grid{position:relative;margin-top:clamp(16px,2vw,28px);margin-bottom:clamp(8px,1vw,12px);background:var(--blue);border-radius:40px;padding:clamp(28px,4.5vw,60px);color:#fff}
+.hero h1{color:#fff}
+.hero h1 b{color:var(--ink)}
+.hero .lede{color:#F2F5FB}
+.hero .facts dt{color:#F2F5FB}
+.hero .facts dd{color:#fff}
+.hero .facts>div{border-color:rgba(255,255,255,.3)}
+.hero :focus-visible{outline-color:#fff}
+.hero .finder :focus-visible,.hero .showcase :focus-visible{outline-color:var(--blue-brand)}
+.showcase{color:var(--text);box-shadow:0 30px 60px -30px rgba(10,20,60,.55)}
+.finder{color:var(--text)}
+.sticker{position:absolute;z-index:2;top:-30px;right:clamp(10px,3vw,36px);margin:0;width:96px;height:96px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-content:center;text-align:center;font-size:28px;font-weight:800;line-height:1;letter-spacing:-.02em;transform:rotate(-12deg);box-shadow:0 10px 24px -8px rgba(10,20,60,.45)}
+.sticker span{display:block;font-size:13px;font-weight:700;letter-spacing:0;margin-bottom:2px}
+.ticker-wrap{overflow:hidden;padding:clamp(24px,3.5vw,40px) 0 6px}
+.ticker{display:flex;overflow:hidden;background:var(--ink);color:#fff;transform:rotate(-1.2deg);width:104%;margin-left:-2%}
+.ticker ul{flex:none;display:flex;gap:28px;list-style:none;margin:0;padding:14px 14px;animation:tick 38s linear infinite}
+.ticker li{display:flex;align-items:center;gap:28px;white-space:nowrap;font-weight:700;font-size:16px}
+.ticker svg{width:16px;height:16px;fill:var(--sun);flex:none}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker ul{animation:none}}
+.uc-card{background:var(--sun);color:var(--ink)}
+.uc-card h2{color:var(--ink)}
+.uc-card p,.uc-from{color:#3A3410}
+.uc-price{border-left-color:rgba(24,33,58,.2)}
+.uc-amt{background:var(--ink);color:var(--sun)}
+.uc-card .btn,.uc-card .btn:hover{background:var(--ink);color:#fff}
+.uc-card .btn:hover{background:#000}
+.uc-card :focus-visible{outline-color:var(--ink)}
+.svc{border:0;background:var(--blue-soft)}
+.svc:nth-child(2){background:#FFF4CC}
+.svc:nth-child(3){background:#E2F4EA}
+.svc:nth-child(4){background:#FDE8EC}
+.title b{position:relative;z-index:0}
+.title b::after{content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;bottom:.06em;height:.28em;border-radius:999px;background:var(--sun)}
+.title b{color:var(--ink)}
+.quotes figure{padding-top:58px}
+.quotes figure::before{content:"";position:absolute;top:22px;left:28px;width:34px;height:26px;background:var(--blue);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-4 1-7 4-7 9h6v13zm20 0V15c0-9 5-14 13-15l1 4c-4 1-7 4-7 9h6v13z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-4 1-7 4-7 9h6v13zm20 0V15c0-9 5-14 13-15l1 4c-4 1-7 4-7 9h6v13z'/%3E%3C/svg%3E") center/contain no-repeat}
+.quotes figure:nth-child(2)::before{background:#C99A00}
+.reach{border-radius:44px 44px 0 0;margin-top:clamp(20px,3vw,40px)}
+footer{margin-top:-1px}
+.band{background:var(--ink)}
+
+.hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,3.5vw,48px);padding:clamp(28px,3.8vw,48px)}
+.sc-tabs{padding:10px;gap:2px;justify-content:space-between}
+.sc-tabs button{padding:0 12px;font-size:13.5px}
+/* navigation, younger */
+.topbar{background:var(--ink);border-bottom:0;color:#C9D2E6}
+.topbar a{color:#fff}
+.topbar a:hover{color:var(--sun)}
+header{border-bottom:0;box-shadow:0 6px 24px -18px rgba(10,20,60,.35)}
+header .wrap{min-height:84px}
+nav ul{background:#F1F5FF;border-radius:999px;padding:5px;gap:0}
+nav a{padding:9px 12px;font-weight:600;color:#2C3550}
+nav a:hover{background:#fff;color:var(--blue)}
+nav a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:0 4px 12px -4px rgba(71,102,178,.6)}
+.menu-btn{background:var(--sun);border:0;color:var(--ink);font-weight:700;font-family:"Figtree",sans-serif}
+
 @media (max-width:1080px){
   nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 20px rgba(20,30,60,.08)}
   nav.open{display:block}
   nav ul{flex-direction:column;padding:8px var(--gut) 14px}
   nav a{font-size:15px;padding:12px}
   .menu-btn{display:inline-flex}
-  .sc-tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+  nav{left:var(--gut);right:var(--gut);top:calc(100% + 8px);border:0;border-radius:24px;box-shadow:0 24px 48px -20px rgba(10,20,60,.4)}
+  nav ul{background:#fff;border-radius:24px;padding:10px;gap:2px}
+  nav a{padding:12px 16px;font-size:16px}
+  .sc-tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
   .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .facts>div{padding:0 12px}
   .facts dd{white-space:normal;font-size:14px}
@@ -356,6 +418,11 @@ nav a[aria-current=page]{background:var(--ink)}
   .uc-card .btn{grid-column:1/-1;justify-self:start}
 }
 @media (max-width:560px){
+  .hero-grid{border-radius:28px;padding:22px 18px 18px;margin-inline:calc(var(--gut) * -0.5)}
+  .sticker{width:72px;height:72px;font-size:21px;top:-22px;right:4px}
+  .hero h1{padding-right:44px}
+  .sticker span{font-size:11px}
+  .ticker li{font-size:14.5px}
   .finder-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .finder .btn{grid-column:1/-1}
   .promo-line{font-size:14px}
@@ -442,6 +509,7 @@ nav a[aria-current=page]{background:var(--ink)}
         </form>
         <dl class="facts"><div><dt>Licensed</dt><dd>Since 2007</dd></div><div><dt>EA Licence</dt><dd>07C4306 · 11C4954</dd></div><div><dt>Office</dt><dd>Katong Shopping Centre</dd></div></dl>
       </div>
+      <p class="sticker" aria-hidden="true"><span>Since</span>2007</p>
       <div class="showcase">
         <div class="sc-tabs" role="tablist" aria-label="What we do">
           <button type="button" role="tab" id="sct-agency" aria-controls="sc-agency" aria-selected="true">Maid agency</button>
@@ -470,6 +538,7 @@ nav a[aria-current=page]{background:var(--ink)}
   </div>
 </section>
 
+<div class="ticker-wrap"><div class="ticker"><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Fresh maids</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Transfer maids</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Ex-Singapore maids</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Free work permit renewal</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Part-time cleaning from $18/hr</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Contract cleaning</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Aircon servicing</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>In-house training centre</li></ul><ul aria-hidden="true"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Fresh maids</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Transfer maids</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Ex-Singapore maids</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Free work permit renewal</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Part-time cleaning from $18/hr</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Contract cleaning</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>Aircon servicing</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.6L19 10l-6.6 2.4L10 19l-2.4-6.6L1 10l6.6-2.4z"/></svg>In-house training centre</li></ul></div></div>
 
 <section class="uc" aria-labelledby="uc-t">
   <div class="wrap"><div class="uc-card">
@@ -488,11 +557,11 @@ nav a[aria-current=page]{background:var(--ink)}
         <div class="svc-body"><h3>Maid agency</h3><p>United Channel is the No. 1 maid specialist in Singapore, one of the reputable and fast-growing major players in the industry.</p><a class="more go" href="#maids">Search maids</a></div>
       </article>
       <article class="svc">
-        <img src="assets/img/banner-long-term-cleaning.webp" alt="Cleaner holding a basket of cleaning supplies" width="1920" height="600" style="object-position:100% 30%">
+        <img src="assets/img/hero-longterm.webp" alt="A cleaner vacuuming a bedroom" width="1035" height="690" loading="lazy">
         <div class="svc-body"><h3>Contracted cleaning</h3><p>Residential cleaning for HDB, condos and landed homes, plus office, contractual and ad-hoc cleaning.</p><a class="more go" href="#contact">Get a quote</a></div>
       </article>
       <article class="svc">
-        <img src="assets/img/training-5.webp" alt="A cleaner vacuuming a room" width="1400" height="933">
+        <img src="assets/img/hero-parttime.webp" alt="Helpers ironing clothes during housekeeping practice" width="1035" height="690" loading="lazy">
         <div class="svc-body"><h3>Part-time cleaning</h3><p>We keep a standard for cleaning and go beyond it. Customer satisfaction is one of our core values.</p><p class="price">From $18/hr</p><a class="more go" href="#contact">Book a cleaner</a></div>
       </article>
       <article class="svc">

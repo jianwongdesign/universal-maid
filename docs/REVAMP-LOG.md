@@ -109,3 +109,6 @@ Replaced the cyan banner crops (baked-in dots, bubbles, low res) with 1035x690 v
 
 ## v3 — Younger look
 Same layout, content and brand blue. Figtree (self-hosted 400/600/700/800) replaces Open Sans; bold 800 headings instead of light 300; pill buttons, nav and tabs; 20–28px radii; sunny yellow #FFD43B (from the client's training-centre walls) for the promo strip, primary buttons, the headline highlight and the $18 price; navy footer; coloured maid avatars. Detector: no contrast findings.
+
+## v3.1 — Even younger + navigation
+Hero is now a rounded brand-blue panel with a rotated yellow "Since 2007" sticker; tilted navy ticker of services under the hero (static under reduced motion); UC Cleaning band in yellow with a navy price badge; tinted service cards; yellow underline on section titles; SVG quote marks; contact panel with rounded top. Navigation: navy top bar, nav links in a soft pill track with a blue active pill, yellow Menu button, mobile menu as a rounded floating card. Service cards now use the clean training-centre photos (no cyan banner crops left).
