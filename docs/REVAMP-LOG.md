@@ -106,3 +106,6 @@ Add the newest entry at the top. Record decisions, page merges and removals, red
 
 ## v2.8 — Hero photos rebuilt
 Replaced the cyan banner crops (baked-in dots, bubbles, low res) with 1035x690 versions of the client's own training-centre photos: agency=training-3, training=training-2, contract cleaning=training-5, part-time=training-1. A code-based cleanup of the banner crops was tried (OpenCV inpaint + brand duotone) and rejected: it either smeared faces or left the overlays.
+
+## v3 — Younger look
+Same layout, content and brand blue. Figtree (self-hosted 400/600/700/800) replaces Open Sans; bold 800 headings instead of light 300; pill buttons, nav and tabs; 20–28px radii; sunny yellow #FFD43B (from the client's training-centre walls) for the promo strip, primary buttons, the headline highlight and the $18 price; navy footer; coloured maid avatars. Detector: no contrast findings.
