@@ -29,7 +29,8 @@ Employers browse maid profiles (status, age, nationality, basic salary; full det
 
 ## Brand Commitments
 - Name: United Channel Employment Agency (short: United Channel; cleaning arm: UC Cleaning). Existing logo: wp-content/uploads/2020/09/united_channel_logo-min.png on the live site.
-- Colour (user decision, 2026-12-19): use the original website's brand blue (live site #5577C1 / logo blue #395FBA, with light sky blue). It replaced an earlier red-and-yellow palette; the signboard design world stays.
+- Revamp scope (user decision, 2026-12-19): a MINOR revamp. Keep the current site's look: white layout, logo top-left with horizontal menu, brand blue #5577C1 bands, Open Sans, the same section order (promo bar, banner slider, UC Cleaning band, Our Services, Dedicated Training Centre, Our Latest Maid + register band, Testimonials, Latest Blog + Awards, contact band, dark footer). Fix what is broken, remove spam, tidy spacing, typography and mobile. The bolder "Signboard" concept was judged too different and is kept only as an alternative at site/concepts/signboard.html.
+- Awards (verified from live-site images): Singapore Brands 2012/2013 (certificate no. 12/0338) and 2012 Asia Pacific Brands Award.
 
 ## Evidence on Hand
 Confirmed usable as-is (user, 2026-12-19):
@@ -38,7 +39,7 @@ Confirmed usable as-is (user, 2026-12-19):
 - Testimonials: Ms Ann ("I am very pleased with my Myanmar helper. She's doing well in my house and I have also recommended many friends and relatives to United Channel.") and Eileen, IT Manager (support after the loan was cleared).
 - Offers: Full-time maid promotion with free air ticket and in-house training; part-time cleaning from $18/hr.
 - Live maid listings exist (name, status, age, nationality, basic salary) but individual helper data is personal: any profile shown in the showcase must be labelled sample data.
-Absent, never fabricate: placement counts, ratings, review scores, fee amounts, award names (the awards page exists but its content was not verified), staff names.
+Absent, never fabricate: placement counts, ratings, review scores, fee amounts, staff names. The two testimonial avatar photos on the live site are stock images: never attach them to the real quotes.
 
 ## Product Principles
 1. Trust before sell: licences, address, and human support are visible, not buried in the footer.

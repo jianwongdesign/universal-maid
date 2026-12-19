@@ -55,6 +55,8 @@ h1{font-size:23px;font-weight:400;margin:0 0 4px}
 .toast{font-size:13px;color:var(--ok);min-height:20px;margin-top:8px}
 .prev{background:#c3c4c7;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .prev-bar{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ver{height:32px;border:1px solid #8c8f94;border-radius:4px;font:13px "Atkinson Hyperlegible",system-ui;padding:0 8px;background:#fff;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .url{flex:1;min-width:180px;background:var(--bg);border-radius:14px;padding:5px 12px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dev{display:flex;border:1px solid #8c8f94;border-radius:4px;overflow:hidden}
 .dev button{height:32px;padding:0 10px;border:0;background:#fff;font:13px "Atkinson Hyperlegible",system-ui;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px}
@@ -124,16 +126,16 @@ h1{font-size:23px;font-weight:400;margin:0 0 4px}
     <!-- EDITOR -->
     <section class="view" id="v-editor" aria-labelledby="ed-h">
       <h1 id="ed-h">Edit page: Home</h1>
-      <p class="sub-h">Change the text on the left and the preview updates as you type. This preview saves nothing to the live site.</p>
+      <p class="sub-h">Change the text on the left and the preview updates as you type. Switch design versions above the preview. Nothing here is saved to the live site.</p>
       <div class="ed">
         <div>
           <div class="panel">
             <h2>Homepage content</h2>
             <div class="in">
-              <div class="fld"><label for="c-tagline">Signboard tagline</label><textarea id="c-tagline" data-key="tagline">Maid agency of Katong. Helpers trained at our own centre, work permits handled at our counter.</textarea></div>
-              <div class="fld"><label for="c-promoTitle">Promotion title</label><input id="c-promoTitle" data-key="promoTitle" value="Full-time maid promotion"></div>
-              <div class="fld"><label for="c-promoText">Promotion text</label><textarea id="c-promoText" data-key="promoText">Free air ticket and in-house training when you hire a full-time helper through us.</textarea><div class="hint">Keep it short and update or remove it when the offer ends.</div></div>
-              <div class="fld"><label for="c-phone">Main phone (top strip)</label><input id="c-phone" data-key="phone" value="6344 8807" inputmode="tel"></div>
+              <div class="fld"><label for="c-tagline">Blue band message</label><textarea id="c-tagline" data-key="tagline">At UC Cleaning, our trained cleaning professionals can thoroughly and quickly clean up your home based on your requirements. From only $18/hr.</textarea></div>
+              <div class="fld"><label for="c-promoTitle">Promotion title</label><input id="c-promoTitle" data-key="promoTitle" value="Full Time Maid Promotion!"></div>
+              <div class="fld"><label for="c-promoText">Promotion text</label><textarea id="c-promoText" data-key="promoText">Free Air Ticket, Free In-House Training</textarea><div class="hint">Keep it short and update or remove it when the offer ends.</div></div>
+              <div class="fld"><label for="c-phone">Main phone (top bar)</label><input id="c-phone" data-key="phone" value="6344 8807" inputmode="tel"></div>
               <div class="btns"><button class="b" type="button" id="reset">Reset text</button><button class="b p" type="button" id="publish">Save draft</button></div>
               <div class="toast" id="toast" role="status"></div>
             </div>
@@ -143,7 +145,7 @@ h1{font-size:23px;font-weight:400;margin:0 0 4px}
             <div class="in">
               <dl class="status">
                 <dt>Status</dt><dd>Revamp draft v1</dd>
-                <dt>Design</dt><dd>The Stall Signboard (brand blue)</dd>
+                <dt>Design</dt><dd id="st-design">Minor refresh of the current site</dd>
                 <dt>Replaces</dt><dd><code>/</code> and <code>/maid-agency-singapore/</code></dd>
                 <dt>Updated</dt><dd>19 Dec 2026</dd>
               </dl>
@@ -152,13 +154,14 @@ h1{font-size:23px;font-weight:400;margin:0 0 4px}
         </div>
         <div class="prev">
           <div class="prev-bar">
+            <label class="sr" for="ver">Design version</label><select id="ver" class="ver"><option value="home.html">Minor refresh (recommended)</option><option value="concepts/signboard.html">Signboard concept</option></select>
             <span class="url">unitedchannel.com.sg</span>
             <div class="dev" role="group" aria-label="Preview width">
               <button type="button" data-w="100%" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Desktop</span></button>
               <button type="button" data-w="820px" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2" width="12" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Tablet</span></button>
               <button type="button" data-w="390px" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Phone</span></button>
             </div>
-            <a class="open" href="home.html" target="_blank" rel="noopener">Open full page</a>
+            <a class="open" id="openFull" href="home.html" target="_blank" rel="noopener">Open full page</a>
           </div>
           <div class="stage"><iframe id="frame" src="home.html" title="Homepage preview"></iframe></div>
         </div>
@@ -239,6 +242,10 @@ h1{font-size:23px;font-weight:400;margin:0 0 4px}
   const toast = document.getElementById('toast');
   document.getElementById('reset').addEventListener('click', () => { fields.forEach(f => { f.value = defaults[f.id]; send(f); }); toast.textContent = 'Text reset to the original copy.'; });
   document.getElementById('publish').addEventListener('click', () => { toast.textContent = 'Draft kept in this preview. Publishing to the live site comes with the WordPress build.'; });
+
+  // design version
+  const ver = document.getElementById('ver'), openFull = document.getElementById('openFull'), stD = document.getElementById('st-design');
+  ver.addEventListener('change', () => { frame.src = ver.value; openFull.href = ver.value; stD.textContent = ver.value === 'home.html' ? 'Minor refresh of the current site' : 'Signboard concept (bolder alternative)'; });
 
   // device widths
   document.querySelectorAll('.dev button').forEach(b => b.addEventListener('click', () => {

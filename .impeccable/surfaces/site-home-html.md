@@ -7,17 +7,17 @@ related_targets: []
 
 # Surface brief: homepage (site/home.html)
 
-Scope: revamp homepage of unitedchannel.com.sg, shown inside the WP-style CMS shell (site/index.html). Mode: Persuade.
-Audience/job: Singapore household deciding which maid agency to trust; action is starting a helper search, calling/WhatsApp, or visiting Katong.
-Proof: since 2007, two EA licences, own training centre (real photos), real testimonials, real address.
-Constraints: no invented fees, counts, ratings; helper profiles shown are labelled sample data; helpers never priced on the menu.
-Memorable moment: the signboard powers on.
+Scope: homepage of unitedchannel.com.sg as a MINOR revamp of the incumbent live site (refinement, not a new world). Mode: Persuade.
+Audience/job: Singapore household choosing a maid agency; actions are calling, WhatsApp, searching maids, registering, or booking cleaning/aircon.
+Proof: since 2007, EA licences 07C4306 / 11C4954, own training centre (real photos + video), 2 real testimonials, Singapore Brands 2012/2013 and Asia Pacific Brands Award 2012, Katong address.
+Constraints: keep the incumbent identity (white Porto-style layout, #5577C1 blue bands, Open Sans light+bold "Our **Services**" titles, logo top-left, same section order). Fix broken sections; no invented fees, counts or ratings; maid profiles are labelled sample data; no stock faces on real quotes.
+Alternative kept: the bolder "Stall Signboard" concept (seed 3bbe981b) at site/concepts/signboard.html, judged too different by the client on 2026-12-19.
 
 ## Direction contract
 
-THESIS: United Channel as Katong's most trusted stall: a lit hawker signboard and numbered menu board, not a stock-photo hero over service cards.
-OWN-WORLD: Signboard in the original site brand blue (#3D60B3 board, #5577C1 backlight) with pale sky #D3E5F5 vinyl lettering in a heavy condensed display face; sky-blue menu board field, deep navy ink, lightbox white; neighbouring stalls in teal (aircon) and green (cleaning); ruled lines with tabular numerals for every fact; queue-ticket stubs for steps.
-STORY: Visitor sees a real, licensed, long-standing shopfront; reads the menu of what the counter handles; starts a helper search on item 01; sees the training centre; trusts via licences, address and testimonials; calls or visits.
-FIRST VIEWPORT: Thin black licence/phone strip; full-width red signboard (~40vh) with UNITED CHANNEL in huge yellow, Est. 2007 roundel and #01-23 Katong unit plate at right, nav on the board's bottom rail; below, the yellow menu board starts: signature item 01 Find a helper (working nationality/status/need filter + real training photo) large at left, price-list rows with dotted leaders at right, promo sticker on the board.
-FORM: The Stall Signboard, position 4 of my ordered list; seed key 3bbe981b. Raises: fixed queue-ticket stations (darkroom), tabular numerals on rules (forge), one calm column inside the frame (secession). Signature interaction: the signboard lights up once on load; the menu filter fills the queue of sample helper tickets.
+THESIS: The same United Channel site visitors already know, repaired and tidied: nothing broken, nothing spammy, everything readable on a phone. It refuses both a redesign and a cosmetic polish over broken sections.
+OWN-WORLD: White ground, #5577C1 brand blue (#4766B2 where white text sits on it), light-blue panels #EAF1FA, light grey #F5F7FA sections, dark footer #1E2329; Open Sans with light + bold mixed section titles in blue; cards with a 3px blue top rule; dashed connector circles for training steps; the client's own cyan promo banners.
+STORY: The visitor recognises the agency, sees the current promotion and banners, finds every service, sees the training centre and latest maids, reads real testimonials and awards, then calls or WhatsApps.
+FIRST VIEWPORT: Small grey top bar (licences, call, WhatsApp); white header with the logo left and the menu right (active item as a blue pill); full-width blue promo bar "Full Time Maid Promotion!"; full-width banner slider with dots and arrows.
+FORM: Refinement of the incumbent live site (no concept roll; the client asked for minimal change after seeing the rolled direction, seed 3bbe981b). Signature: a working banner slider and the restored training-centre steps.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

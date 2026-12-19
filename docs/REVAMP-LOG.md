@@ -2,6 +2,13 @@
 
 Add the newest entry at the top. Record decisions, page merges and removals, redirects, and design or content updates.
 
+## 2026-12-19: Minor refresh replaces the signboard concept (v2)
+- Client feedback: the signboard design was "too different". The client wants something similar to the current site, with only a minor revamp.
+- New `site/home.html` keeps the live site's layout, blue (#5577C1), Open Sans font, logo, menu and section order, plus its real banners and award images.
+- Fixed what is broken on the live homepage: the empty "Our Services" section, the empty training-centre photos, the blank maid photos, the testimonials that don't load, and the injected spam text.
+- Small improvements: a top bar with the licence numbers and phones, a working banner slider, a services grid with all 12 helper services listed, a play button linking the training video, maid status filters, a tidier footer, and a proper mobile menu.
+- The site manager can now switch between "Minor refresh" and "Signboard concept" above the preview.
+
 ## 2026-12-19: Colour back to the original brand blue (v1.2)
 - Client decision: use the current website's brand blue (#5577C1, from the logo) instead of red and yellow. The signboard layout stays the same.
 - New palette: signboard #3D60B3 (logo blue, slightly deeper so white text is readable) with a #5577C1 glow, sky blue #D3E5F5 page ground, navy ink #141B2B. The aircon stall moved to teal because blue now belongs to the brand.
