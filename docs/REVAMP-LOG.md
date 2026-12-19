@@ -115,3 +115,6 @@ Hero is now a rounded brand-blue panel with a rotated yellow "Since 2007" sticke
 
 ## v3.2 — Hero cleanup
 Headline all white with a yellow underline on "No. 1 maid agency" (replaces navy-on-yellow highlighter); removed the "Since 2007" sticker (duplicated the facts row, clipped the panel edge); ticker straightened.
+
+## v3.3 — One colour tone
+Dropped the extra tints (yellow/mint/pink service cards, multicolour avatars, gold quote mark, yellow UC band). Palette is now the blue family (brand blue, soft blue, navy) with yellow only as the accent for buttons, underlines, promo strip and ticker stars.
