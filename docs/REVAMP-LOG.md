@@ -112,3 +112,6 @@ Same layout, content and brand blue. Figtree (self-hosted 400/600/700/800) repla
 
 ## v3.1 — Even younger + navigation
 Hero is now a rounded brand-blue panel with a rotated yellow "Since 2007" sticker; tilted navy ticker of services under the hero (static under reduced motion); UC Cleaning band in yellow with a navy price badge; tinted service cards; yellow underline on section titles; SVG quote marks; contact panel with rounded top. Navigation: navy top bar, nav links in a soft pill track with a blue active pill, yellow Menu button, mobile menu as a rounded floating card. Service cards now use the clean training-centre photos (no cyan banner crops left).
+
+## v3.2 — Hero cleanup
+Headline all white with a yellow underline on "No. 1 maid agency" (replaces navy-on-yellow highlighter); removed the "Since 2007" sticker (duplicated the facts row, clipped the panel edge); ticker straightened.

@@ -340,19 +340,18 @@ nav a[aria-current=page]{background:var(--ink)}
 .hero{background:#fff}
 .hero-grid{position:relative;margin-top:clamp(16px,2vw,28px);margin-bottom:clamp(8px,1vw,12px);background:var(--blue);border-radius:40px;padding:clamp(28px,4.5vw,60px);color:#fff}
 .hero h1{color:#fff}
-.hero h1 b{color:var(--ink)}
+.hero h1 b{color:#fff;background:none;padding:0;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:.1em;text-underline-offset:.13em;text-decoration-skip-ink:none}
 .hero .lede{color:#F2F5FB}
 .hero .facts dt{color:#F2F5FB}
 .hero .facts dd{color:#fff}
-.hero .facts>div{border-color:rgba(255,255,255,.3)}
+.hero .facts>div{border-color:rgba(255,255,255,.3);padding:0 18px}
+.hero .facts>div:first-child{padding-left:0}
 .hero :focus-visible{outline-color:#fff}
 .hero .finder :focus-visible,.hero .showcase :focus-visible{outline-color:var(--blue-brand)}
 .showcase{color:var(--text);box-shadow:0 30px 60px -30px rgba(10,20,60,.55)}
 .finder{color:var(--text)}
-.sticker{position:absolute;z-index:2;top:-30px;right:clamp(10px,3vw,36px);margin:0;width:96px;height:96px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-content:center;text-align:center;font-size:28px;font-weight:800;line-height:1;letter-spacing:-.02em;transform:rotate(-12deg);box-shadow:0 10px 24px -8px rgba(10,20,60,.45)}
-.sticker span{display:block;font-size:13px;font-weight:700;letter-spacing:0;margin-bottom:2px}
 .ticker-wrap{overflow:hidden;padding:clamp(24px,3.5vw,40px) 0 6px}
-.ticker{display:flex;overflow:hidden;background:var(--ink);color:#fff;transform:rotate(-1.2deg);width:104%;margin-left:-2%}
+.ticker{display:flex;overflow:hidden;background:var(--ink);color:#fff;}
 .ticker ul{flex:none;display:flex;gap:28px;list-style:none;margin:0;padding:14px 14px;animation:tick 38s linear infinite}
 .ticker li{display:flex;align-items:center;gap:28px;white-space:nowrap;font-weight:700;font-size:16px}
 .ticker svg{width:16px;height:16px;fill:var(--sun);flex:none}
@@ -419,10 +418,7 @@ nav a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:0 4px 12px
 }
 @media (max-width:560px){
   .hero-grid{border-radius:28px;padding:22px 18px 18px;margin-inline:calc(var(--gut) * -0.5)}
-  .sticker{width:72px;height:72px;font-size:21px;top:-22px;right:4px}
-  .hero h1{padding-right:44px}
-  .sticker span{font-size:11px}
-  .ticker li{font-size:14.5px}
+      .ticker li{font-size:14.5px}
   .finder-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .finder .btn{grid-column:1/-1}
   .promo-line{font-size:14px}
@@ -509,7 +505,6 @@ nav a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:0 4px 12px
         </form>
         <dl class="facts"><div><dt>Licensed</dt><dd>Since 2007</dd></div><div><dt>EA Licence</dt><dd>07C4306 · 11C4954</dd></div><div><dt>Office</dt><dd>Katong Shopping Centre</dd></div></dl>
       </div>
-      <p class="sticker" aria-hidden="true"><span>Since</span>2007</p>
       <div class="showcase">
         <div class="sc-tabs" role="tablist" aria-label="What we do">
           <button type="button" role="tab" id="sct-agency" aria-controls="sc-agency" aria-selected="true">Maid agency</button>
