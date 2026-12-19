@@ -2,6 +2,15 @@
 
 Add the newest entry at the top. Record decisions, page merges and removals, redirects, and design or content updates.
 
+## 2026-12-19: Hero without template effects (v2.4)
+- Client feedback: "enhance further, don't have AI slop".
+- Removed the template moves: the pulsing badge, floating bobbing stat cards, the dot-grid glow, the tilted photo, the tick row and the pill buttons with coloured glow.
+- Added things specific to United Channel:
+  - A working "Find a helper" search (nationality + status). It filters the Latest Maid list and scrolls to it, with a removable nationality tag.
+  - Three real training photos with plain captions: infant and patient care, ironing and laundry, elderly care.
+  - A plain facts line: licensed since 2007, EA licence numbers and the Katong Shopping Centre unit.
+- The promo is a full-width blue strip again (closer to the live site). Corners and buttons match the rest of the site (4–6px).
+
 ## 2026-12-19: Modern hero section (v2.3)
 - Client feedback: the top of the homepage "looks boring" and should feel slightly more 2026.
 - The blue promo bar is replaced by a hero:
