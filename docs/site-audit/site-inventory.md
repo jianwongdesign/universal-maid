@@ -34,6 +34,7 @@
 
 ## Issues to address in the revamp
 
+0. **URGENT, found 2026-12-19: the site has been hacked with SEO spam.** The live homepage contains injected gambling text and links ("Gamstop bypass", a German online-casino list, "Fortune Tiger 777"). Clean the WordPress install (themes, plugins, database, users), patch it and change passwords now, without waiting for the revamp.
 1. **Leftover pages are indexed.** `/test-page/`, `/coming-soon/` and `/google-adwords-services/` appear in the sitemap. Remove them or set them to noindex.
 2. **Duplicate URLs.** `/myanmar-maid/` is listed as both a page and a blog post. `/faq/` is both a page and the FAQ archive.
 3. **Duplicate titles.** `/maid-agency-singapore/` uses the same `<title>` as the homepage.

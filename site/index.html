@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>United Channel revamp · Site manager</title>
+<meta name="claude:search" content="A WordPress-style site manager previewing the revamped homepage of a Singapore maid agency. You can edit homepage text and watch the live preview update, switch between desktop, tablet and phone widths, and browse the planned page list and site audit. Dark admin sidebar with a page editor beside a framed website preview, like a CMS dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bar:#1d2327;--side:#1d2327;--side-hi:#2c3338;--accent:#B80D29;--blue:#2271b1;--bg:#f0f0f1;--card:#fff;--ink:#1d2327;--muted:#50575e;--line:#dcdcde;--ok:#00a32a;--warn:#dba617;--bad:#d63638}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Atkinson Hyperlegible",-apple-system,system-ui,sans-serif;overflow-x:clip}
+::selection{background:#ffd400;color:#17130f}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{height:44px;background:var(--bar);color:#f0f0f1;display:flex;align-items:center;gap:18px;padding:0 14px;font-size:14px;position:sticky;top:0;z-index:5}
+.top .mark{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#ffd400;display:grid;place-content:center;font-weight:700;font-size:12px}
+.top b{font-weight:700}
+.top .sp{flex:1}
+.top .pill{background:#ffd400;color:#17130f;font-weight:700;font-size:12px;padding:3px 9px;border-radius:10px}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh - 44px)}
+.side{background:var(--side);color:#c3c4c7;padding:10px 0}
+.side a{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#f0f0f1;text-decoration:none;font-size:14px;border-left:4px solid transparent}
+.side a:hover{background:var(--side-hi);color:#72aee6}
+.side a[aria-current=page]{background:var(--accent);color:#fff}
+.side svg{width:18px;height:18px;flex:none;opacity:.85}
+.side .sub{font-size:12px;color:#8c8f94;padding:16px 14px 4px;text-transform:none}
+.side .n{margin-left:auto;background:#3c434a;border-radius:9px;font-size:11px;padding:0 7px}
+main{padding:20px clamp(14px,2vw,28px) 40px}
+h1{font-size:23px;font-weight:400;margin:0 0 4px}
+.sub-h{color:var(--muted);margin:0 0 18px}
+.view{display:none}
+.view.on{display:block}
+
+/* editor */
+.ed{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px}
+.panel h2{font-size:14px;margin:0;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.panel .in{padding:14px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.fld input,.fld textarea{width:100%;font:16px "Atkinson Hyperlegible",system-ui;padding:8px 10px;border:1px solid #8c8f94;border-radius:4px;background:#fff;color:var(--ink)}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);outline:0}
+.hint{font-size:12px;color:var(--muted);margin-top:3px}
+.status{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13px}
+.status dt{color:var(--muted)}
+.status dd{margin:0;font-weight:700}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.b{height:36px;padding:0 14px;border-radius:3px;border:1px solid var(--blue);background:#f6f7f7;color:var(--blue);font:700 13px "Atkinson Hyperlegible",system-ui;cursor:pointer}
+.b.p{background:var(--blue);color:#fff}
+.b:hover{filter:brightness(.95)}
+.toast{font-size:13px;color:var(--ok);min-height:20px;margin-top:8px}
+.prev{background:#c3c4c7;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.prev-bar{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.url{flex:1;min-width:180px;background:var(--bg);border-radius:14px;padding:5px 12px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev{display:flex;border:1px solid #8c8f94;border-radius:4px;overflow:hidden}
+.dev button{height:32px;padding:0 10px;border:0;background:#fff;font:13px "Atkinson Hyperlegible",system-ui;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px}
+.dev button+button{border-left:1px solid #8c8f94}
+.dev button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dev svg{width:16px;height:16px}
+.stage{display:flex;justify-content:center;padding:14px;height:calc(100vh - 180px);min-height:560px}
+.stage iframe{width:100%;height:100%;border:0;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.2);transition:width .35s cubic-bezier(.16,1,.3,1)}
+.open{font-size:13px}
+
+/* tables */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{color:var(--muted);font-size:13px}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700;background:#f6f7f7}
+.tbl tr:hover td{background:#f6f7f7}
+.tbl code{font-size:12.5px;background:var(--bg);padding:1px 5px;border-radius:3px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.t-done{background:#d1f0d8;color:#005c12}
+.t-plan{background:#e5eef8;color:#135e96}
+.t-merge{background:#fcf0c3;color:#6e5200}
+.t-del{background:#fbdcdc;color:#8a1f1f}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{height:32px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:3px;cursor:pointer;font:13px "Atkinson Hyperlegible",system-ui;color:var(--ink)}
+.tabs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.issues{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 18px 10px;margin:0}
+.issues li{padding:8px 0;border-bottom:1px solid var(--line)}
+.issues li:last-child{border-bottom:0}
+.alert{background:#fcf0f1;border:1px solid var(--bad);border-radius:4px;padding:12px 14px;margin-bottom:16px}
+.alert b{color:#a1191b}
+.scroll{overflow-x:auto}
+
+@media (max-width:1100px){.ed{grid-template-columns:minmax(0,1fr)}.stage{height:78vh}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:flex;overflow-x:auto;padding:0}
+  .side .sub{display:none}
+  .side a{border-left:0;border-bottom:3px solid transparent;white-space:nowrap}
+  .top .who{display:none}
+  .dev .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="mark" aria-hidden="true">UC</span>
+  <b>United Channel</b>
+  <span class="who">Site manager</span>
+  <span class="sp"></span>
+  <span class="pill">Revamp preview</span>
+</div>
+<div class="app">
+  <nav class="side" aria-label="Admin">
+    <span class="sub">Content</span>
+    <a href="#editor" data-v="editor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h3l9-9-3-3-9 9v3zM12 5l3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Edit homepage</a>
+    <a href="#pages" data-v="pages"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Pages<span class="n">14</span></a>
+    <a href="#audit" data-v="audit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V9M8 17V4M13 17v-6M18 17H2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Site audit</a>
+    <span class="sub">Not in this preview</span>
+    <a href="#pages" data-v="pages-posts"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M3 9h14M3 14h9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Posts<span class="n">42</span></a>
+  </nav>
+
+  <main>
+    <!-- EDITOR -->
+    <section class="view" id="v-editor" aria-labelledby="ed-h">
+      <h1 id="ed-h">Edit page: Home</h1>
+      <p class="sub-h">Change the text on the left and the preview updates as you type. This preview saves nothing to the live site.</p>
+      <div class="ed">
+        <div>
+          <div class="panel">
+            <h2>Homepage content</h2>
+            <div class="in">
+              <div class="fld"><label for="c-tagline">Signboard tagline</label><textarea id="c-tagline" data-key="tagline">Maid agency of Katong. Helpers trained at our own centre, work permits handled at our counter.</textarea></div>
+              <div class="fld"><label for="c-promoTitle">Promotion title</label><input id="c-promoTitle" data-key="promoTitle" value="Full-time maid promotion"></div>
+              <div class="fld"><label for="c-promoText">Promotion text</label><textarea id="c-promoText" data-key="promoText">Free air ticket and in-house training when you hire a full-time helper through us.</textarea><div class="hint">Keep it short and update or remove it when the offer ends.</div></div>
+              <div class="fld"><label for="c-phone">Main phone (top strip)</label><input id="c-phone" data-key="phone" value="6344 8807" inputmode="tel"></div>
+              <div class="btns"><button class="b" type="button" id="reset">Reset text</button><button class="b p" type="button" id="publish">Save draft</button></div>
+              <div class="toast" id="toast" role="status"></div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            <h2>Status</h2>
+            <div class="in">
+              <dl class="status">
+                <dt>Status</dt><dd>Revamp draft v1</dd>
+                <dt>Design</dt><dd>The Stall Signboard</dd>
+                <dt>Replaces</dt><dd><code>/</code> and <code>/maid-agency-singapore/</code></dd>
+                <dt>Updated</dt><dd>19 Dec 2026</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="prev">
+          <div class="prev-bar">
+            <span class="url">unitedchannel.com.sg</span>
+            <div class="dev" role="group" aria-label="Preview width">
+              <button type="button" data-w="100%" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Desktop</span></button>
+              <button type="button" data-w="820px" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2" width="12" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Tablet</span></button>
+              <button type="button" data-w="390px" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Phone</span></button>
+            </div>
+            <a class="open" href="home.html" target="_blank" rel="noopener">Open full page</a>
+          </div>
+          <div class="stage"><iframe id="frame" src="home.html" title="Homepage preview"></iframe></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGES -->
+    <section class="view" id="v-pages" aria-labelledby="pg-h">
+      <h1 id="pg-h">Pages</h1>
+      <p class="sub-h">The proposed structure: the 57 current pages become 14. Each merged or removed URL gets a 301 redirect.</p>
+      <div class="tabs" role="group" aria-label="Filter pages" id="pgTabs"></div>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Page</th><th>New URL</th><th>Status</th><th>Replaces (current URLs)</th></tr></thead><tbody id="pgBody"></tbody></table></div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="view" id="v-audit" aria-labelledby="au-h">
+      <h1 id="au-h">Site audit: unitedchannel.com.sg</h1>
+      <p class="sub-h">From the sitemap on 19 Dec 2026. The full list is in the project repo under <code>docs/site-audit/</code>.</p>
+      <div class="alert"><b>Urgent on the live site:</b> the current homepage contains hidden gambling spam text and links (“Gamstop”, an online-casino list, “Fortune Tiger”). This is a sign of a hacked WordPress install. Clean it up and secure the site now, without waiting for the revamp.</div>
+      <div class="cards" id="auCards"></div>
+      <h2 style="font-size:17px;margin:18px 0 8px">Issues to fix in the revamp</h2>
+      <ol class="issues" id="auIssues"></ol>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+  const pages = [
+    {t:'Home', u:'/', s:'done', r:['/','/maid-agency-singapore/']},
+    {t:'Find a helper', u:'/find-a-helper/', s:'merge', r:['/search-maid/','/maid-search-1/','/fdw-search/','/maid-profile/']},
+    {t:'Services', u:'/services/', s:'plan', r:['/services/','13 service pages kept as sections or child pages']},
+    {t:'Training centre', u:'/training-centre/', s:'merge', r:['/training-center/','/overseas-local-training/','/gallery/maids-in-training/']},
+    {t:'Aircon servicing', u:'/aircon-servicing/', s:'plan', r:['/aircon-servicing/','+ 4 child pages']},
+    {t:'UC Cleaning', u:'/cleaning/', s:'plan', r:['/uc-cleaning/']},
+    {t:'About & awards', u:'/about/', s:'merge', r:['/about-us/','/awards/','/achievements/','/our-partner/']},
+    {t:'Stories & gallery', u:'/stories/', s:'merge', r:['/testimonial/','/gallery/','/gallery/deployment/','/facetoface/']},
+    {t:'Hiring guides', u:'/guides/', s:'merge', r:['12 near-duplicate SEO pages (Myanmar, domestic helper, maid agency) become 3 guides']},
+    {t:'Blog', u:'/blog/', s:'plan', r:['42 posts kept; categories cleaned']},
+    {t:'FAQ', u:'/faq/', s:'merge', r:['/faq/ + 12 thin /faq/N/ pages']},
+    {t:'Contact', u:'/contact/', s:'plan', r:['/contact-us/']},
+    {t:'Employer login & registration', u:'/account/', s:'plan', r:['/login/','/registration/']},
+    {t:'Removed', u:'(none)', s:'del', r:['/test-page/','/coming-soon/','/google-adwords-services/','/useful-link/','/tips-tricks/','/sitemap/','/myanmar-maid-promo/','/thank-you-for-your-submission/ (noindex)']}
+  ];
+  const label = {done:['Revamped','t-done'], plan:['Planned','t-plan'], merge:['Merge','t-merge'], del:['Remove','t-del']};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let pf = '';
+  const tabs = document.getElementById('pgTabs');
+  tabs.innerHTML = [['','All'],['done','Revamped'],['plan','Planned'],['merge','Merge'],['del','Remove']].map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===''}">${l}</button>`).join('');
+  function drawPages(){
+    document.getElementById('pgBody').innerHTML = pages.filter(p => !pf || p.s === pf).map(p => `<tr><td><strong>${esc(p.t)}</strong>${p.s==='done'?'<br><a href="#editor">Edit</a>':''}</td><td><code>${esc(p.u)}</code></td><td><span class="tag ${label[p.s][1]}">${label[p.s][0]}</span></td><td>${p.r.map(x => x.startsWith('/') ? `<code>${esc(x)}</code>` : esc(x)).join(' ')}</td></tr>`).join('');
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === pf)));
+  }
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pf = b.dataset.k; drawPages(); });
+  drawPages();
+
+  const stats = [['57','Pages today'],['42','Blog posts'],['137','Indexed URLs'],['14','Pages after revamp']];
+  document.getElementById('auCards').innerHTML = stats.map(([n,l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  const issues = ['Test, coming-soon and Google Ads pages are indexed.','/myanmar-maid/ is both a page and a post; /faq/ is both a page and an archive.','/maid-agency-singapore/ has the same title as the homepage.','12 overlapping keyword pages compete with each other.','3 separate maid-search pages.','/awards/ and /achievements/ duplicate each other.','Menu links with no target; the “Services” footer link points to the airport shuttle page.','A typo (“Sinapore”) in the aircon installation title.','About 25 pages have not been updated since 2020.','12 FAQ answers each sit on a thin page of their own.','The server returns 503 under light load.','Every removed URL needs a 301 redirect.'];
+  document.getElementById('auIssues').innerHTML = issues.map(i => `<li>${esc(i)}</li>`).join('');
+
+  // routing
+  const views = ['editor','pages','audit'];
+  function route(){
+    let v = location.hash.slice(1); if (!views.includes(v)) v = 'editor';
+    views.forEach(x => document.getElementById('v-'+x).classList.toggle('on', x === v));
+    document.querySelectorAll('.side a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('hashchange', route); route();
+
+  // live editing
+  const frame = document.getElementById('frame');
+  const fields = [...document.querySelectorAll('[data-key]')];
+  const defaults = Object.fromEntries(fields.map(f => [f.id, f.value]));
+  const send = f => frame.contentWindow?.postMessage({type:'uc-cms', key:f.dataset.key, value:f.value}, '*');
+  fields.forEach(f => f.addEventListener('input', () => send(f)));
+  addEventListener('message', e => { if (e.data?.type === 'uc-cms-ready') fields.forEach(f => { if (f.value !== defaults[f.id]) send(f); }); });
+  const toast = document.getElementById('toast');
+  document.getElementById('reset').addEventListener('click', () => { fields.forEach(f => { f.value = defaults[f.id]; send(f); }); toast.textContent = 'Text reset to the original copy.'; });
+  document.getElementById('publish').addEventListener('click', () => { toast.textContent = 'Draft kept in this preview. Publishing to the live site comes with the WordPress build.'; });
+
+  // device widths
+  document.querySelectorAll('.dev button').forEach(b => b.addEventListener('click', () => {
+    frame.style.width = b.dataset.w;
+    document.querySelectorAll('.dev button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

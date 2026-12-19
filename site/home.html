@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>United Channel Employment Agency · Maid agency in Katong since 2007</title>
+<meta name="description" content="Licensed Singapore maid agency in Katong since 2007. Myanmar, Indonesian and Filipino helpers trained at our own centre, with the MOM paperwork handled for you. Plus aircon servicing and part-time cleaning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --red:#B80D29; --red-deep:#7E0A1D; --red-glow:#CC1533;
+  --yellow:#FFD400; --yellow-deep:#F2B705;
+  --ink:#17130F; --ink-soft:#4A3F2E;
+  --white:#FFFDF5;
+  --blue:#1F4E9C; --blue-deep:#123067;
+  --green:#0D6B4C; --green-deep:#064532;
+  --rule:rgba(23,19,15,.85);
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --gut:clamp(16px,4vw,56px);
+  --max:1320px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scrollbar-color:var(--red) var(--yellow)}
+body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:var(--yellow)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+.on-red :focus-visible,.board :focus-visible{outline-color:var(--yellow)}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.num{font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- licence strip ---------- */
+.strip{background:var(--ink);color:var(--white);font-size:14px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;min-height:40px;padding-block:6px}
+.strip p{margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.strip b{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.02em;color:var(--yellow)}
+.strip a{text-decoration:none}
+.strip a:hover{color:var(--yellow)}
+
+/* ---------- the signboard ---------- */
+.board{position:relative;background:var(--red);color:var(--yellow);isolation:isolate;
+  box-shadow:inset 0 0 0 10px var(--red-deep),inset 0 0 0 12px #2b0309;}
+.board::before{ /* lightbox: even backlight with brighter centre */
+  content:"";position:absolute;inset:12px;z-index:-1;
+  background:radial-gradient(120% 90% at 50% 40%,var(--red-glow) 0%,var(--red) 55%,#A00B24 100%);}
+.board::after{ /* acrylic sheen line */
+  content:"";position:absolute;left:12px;right:12px;top:12px;height:38%;z-index:-1;
+  background:linear-gradient(to bottom,rgba(255,255,255,.10),rgba(255,255,255,0));pointer-events:none}
+.board .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:end;padding-top:clamp(24px,3vw,40px);padding-bottom:0}
+.name{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.84;
+  font-size:clamp(60px,10.2vw,152px);letter-spacing:-.005em;white-space:nowrap;
+  text-shadow:0 2px 0 var(--yellow-deep),0 4px 0 #9a0a21,0 10px 22px rgba(60,0,8,.45)}
+.name span{display:inline}
+.name span+span{margin-left:.22em}
+.tag{margin:0;color:var(--white);font-size:clamp(17px,1.5vw,21px);max-width:48ch;line-height:1.35;align-self:center}
+.tag b{color:var(--yellow)}
+.est-cell{align-self:end;justify-self:end}
+.unit-cell{justify-self:end;align-self:center}
+.est{width:clamp(112px,11vw,150px);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--red);
+  display:grid;place-content:center;text-align:center;box-shadow:0 0 0 4px var(--red),0 0 0 7px var(--yellow),0 10px 24px rgba(60,0,8,.4)}
+.est small{font:700 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.est .num{font-size:clamp(38px,3.6vw,50px);line-height:.9;color:var(--red)}
+.unit{background:var(--white);color:var(--ink);padding:10px 14px 9px;border-radius:3px;text-align:right;line-height:1.2;box-shadow:0 6px 14px rgba(60,0,8,.35)}
+.unit .num{display:block;font-size:30px;color:var(--red);line-height:1}
+.unit small{font-size:13px}
+.rail{grid-column:1/-1;margin-top:clamp(12px,1.6vw,20px);border-top:2px solid rgba(255,212,0,.55)}
+.rail ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0}
+.rail a{display:block;padding:14px 18px 16px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--white)}
+.rail li:first-child a{padding-left:0}
+.rail a:hover{color:var(--yellow)}
+.rail .cta a{color:var(--ink);background:var(--yellow);padding-inline:18px;border-radius:2px;margin-block:6px;padding-block:8px 10px}
+.rail .cta{margin-left:auto}
+.rail .cta a:hover{background:var(--white);color:var(--red)}
+
+/* light-up moment */
+@media (prefers-reduced-motion:no-preference){
+  .board.dark::before{filter:brightness(.35) saturate(.6);transition:none}
+  .board.dark .name{color:#6b5a1a;text-shadow:none;transition:none}
+  .board::before{transition:filter .9s cubic-bezier(.16,1,.3,1)}
+  .board .name{transition:color .5s cubic-bezier(.16,1,.3,1) .25s,text-shadow .6s cubic-bezier(.16,1,.3,1) .25s}
+}
+
+/* ---------- menu board ---------- */
+.menu{padding:clamp(24px,2.6vw,36px) 0 clamp(48px,6vw,80px)}
+.menu-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start}
+.sig{background:var(--white);border:3px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:0 14px 30px rgba(80,55,0,.28)}
+.sig-photo{position:relative;margin:0;aspect-ratio:16/5;overflow:hidden}
+.sig-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.sig-photo figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--white);font-size:14px;padding:6px 12px;border-top-right-radius:4px}
+.code{display:inline-grid;place-content:center;min-width:46px;height:46px;padding:0 8px;border-radius:50%;background:var(--red);color:var(--yellow);font-family:var(--display);font-weight:900;font-size:24px;font-variant-numeric:tabular-nums;flex:none}
+.sig-body{padding:18px clamp(18px,2.4vw,30px) 22px}
+.sig-head{display:flex;gap:14px;align-items:center}
+.sig h1{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(36px,3.6vw,52px);line-height:.95;letter-spacing:.005em}
+.sig-lede{margin:8px 0 14px;max-width:52ch;color:var(--ink-soft)}
+form.find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+select{width:100%;font:16px var(--body);color:var(--ink);background:var(--yellow);border:2px solid var(--ink);border-radius:4px;height:48px;padding:0 36px 0 12px;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317130F' stroke-width='2.4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+select:hover{background-color:#ffe04d}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--red);color:var(--yellow);
+  font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:none;
+  box-shadow:0 3px 0 var(--red-deep),0 8px 16px rgba(126,10,29,.3);transition:transform .15s cubic-bezier(.16,1,.3,1),box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--red-deep),0 12px 20px rgba(126,10,29,.32)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red-deep)}
+.btn.ink{background:var(--ink);color:var(--yellow);box-shadow:0 3px 0 #000,0 8px 16px rgba(0,0,0,.25)}
+.sig-foot{margin:14px 0 0;font-size:15px;color:var(--ink-soft)}
+
+.list h2{margin:0 0 6px;font-family:var(--display);font-weight:900;font-size:clamp(30px,2.6vw,38px);text-transform:uppercase;line-height:1}
+.list > p{margin:0 0 14px;color:var(--ink-soft);font-size:16px}
+.rows{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1.5px solid var(--rule)}
+.rows .c{font-family:var(--display);font-weight:900;font-size:22px;color:var(--red);font-variant-numeric:tabular-nums;width:2ch}
+.rows .t{font-weight:700;display:flex;align-items:baseline;gap:10px}
+.rows .t::after{content:"";flex:1;border-bottom:2px dotted var(--ink-soft);transform:translateY(-4px);min-width:20px}
+.rows .p{font-family:var(--display);font-weight:800;font-size:20px;white-space:nowrap}
+.rows .p.ask{font-family:var(--body);font-weight:700;font-size:15px;color:var(--ink-soft)}
+.rows .d{grid-column:2/-1;font-size:15px;color:var(--ink-soft);margin-top:-2px}
+.rows a{text-decoration:none}
+.rows a:hover{text-decoration:underline}
+
+.sticker{position:relative;margin:26px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--red);color:var(--white);padding:16px 18px;border-radius:6px;transform:rotate(-1.2deg);box-shadow:0 10px 22px rgba(126,10,29,.3)}
+.sticker strong{font-family:var(--display);font-weight:900;font-size:26px;text-transform:uppercase;line-height:1;color:var(--yellow);display:block;margin-bottom:4px}
+.sticker p{margin:0;font-size:15px}
+.burst{width:78px;height:78px;color:var(--yellow)}
+
+/* ---------- queue tickets ---------- */
+section{position:relative}
+.sec-title{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.92;font-size:clamp(40px,5vw,72px);letter-spacing:-.005em}
+.sec-lede{margin:16px 0 0;max-width:60ch;font-size:18px}
+.queue{background:var(--ink);color:var(--white);padding:clamp(56px,7vw,96px) 0}
+.queue .sec-title{color:var(--yellow)}
+.queue .sec-lede{color:#E9E2D0}
+.tickets{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:q}
+.ticket{position:relative;background:var(--white);color:var(--ink);border-radius:6px;padding:18px 18px 20px;
+  -webkit-mask:radial-gradient(circle 9px at 0 64px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 64px,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 9px at 0 64px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 64px,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket .q{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #b9ad92;padding-bottom:10px;margin-bottom:14px;height:48px}
+.ticket .q small{font-size:13px;font-weight:700;color:var(--ink-soft)}
+.ticket .q .num{font-size:40px;line-height:1;color:var(--red)}
+.ticket h3{margin:0 0 6px;font-size:18px;line-height:1.25}
+.ticket p{margin:0;font-size:15px;color:var(--ink-soft)}
+.ticket .who{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;padding:3px 8px;border-radius:3px;background:var(--yellow)}
+.ticket.lock{background:var(--yellow)}
+.ticket.lock .who{background:var(--ink);color:var(--yellow)}
+.queue-note{margin:22px 0 0;font-size:15px;color:#CFC6B2;max-width:70ch}
+
+/* ---------- training centre ---------- */
+.train{padding:clamp(56px,7vw,96px) 0;background:var(--yellow)}
+.train-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.facts{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.facts li{padding:12px 0;border-bottom:1.5px solid var(--rule);display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.facts b{font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;color:var(--red);line-height:1.2}
+.reel{margin-top:clamp(28px,4vw,44px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 18px;scrollbar-width:thin}
+.reel figure{margin:0;flex:0 0 min(78vw,460px);scroll-snap-align:start;background:var(--white);border:3px solid var(--ink);border-radius:6px;overflow:hidden}
+.reel img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.reel figcaption{padding:10px 14px 12px;font-size:15px}
+.reel-ctl{display:flex;gap:10px;justify-content:flex-end;padding:0 var(--gut);max-width:var(--max);margin:0 auto}
+.round{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--white);display:grid;place-content:center;cursor:pointer}
+.round:hover{background:var(--ink);color:var(--yellow)}
+.round svg{width:20px;height:20px}
+
+/* ---------- helpers today ---------- */
+.today{background:var(--white);padding:clamp(56px,7vw,96px) 0;border-top:3px solid var(--ink)}
+.today-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;font:700 15px var(--body);cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.chip:hover{background:var(--yellow)}
+.chip[aria-pressed=true]:hover{background:var(--ink)}
+.helpers{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.helper{border:2px solid var(--ink);border-radius:6px;padding:18px;display:grid;gap:12px;background:var(--white)}
+.helper-top{display:flex;gap:14px;align-items:center}
+.mono{width:56px;height:56px;border-radius:50%;display:grid;place-content:center;font-family:var(--display);font-weight:900;font-size:24px;color:var(--white);flex:none}
+.helper h3{margin:0;font-size:18px;line-height:1.2}
+.helper .st{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--yellow)}
+.helper dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;border-top:1.5px solid var(--rule);padding-top:10px}
+.helper dt{color:var(--ink-soft)}
+.helper dd{margin:0;font-weight:700;text-align:right}
+.helper .skills{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.helper .skills li{font-size:13px;padding:3px 8px;border:1.5px solid var(--ink-soft);border-radius:12px}
+.helper a{font-weight:700}
+.empty{grid-column:1/-1;padding:28px;border:2px dashed var(--ink-soft);border-radius:6px;text-align:center}
+.sample{margin:14px 0 0;font-size:14px;color:var(--ink-soft)}
+
+/* ---------- neighbouring stalls ---------- */
+.stalls{padding:clamp(56px,7vw,96px) 0;background:var(--yellow)}
+.stall-row{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.5vw,32px)}
+.stall{border-radius:6px;overflow:hidden;color:var(--white);display:grid;grid-template-rows:auto 1fr;box-shadow:0 14px 28px rgba(60,40,0,.25)}
+.stall.air{background:var(--blue)}
+.stall.clean{background:var(--green)}
+.stall-sign{padding:20px 24px 16px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.stall.air .stall-sign{background:radial-gradient(120% 120% at 50% 30%,#2D63BF,var(--blue))}
+.stall.clean .stall-sign{background:radial-gradient(120% 120% at 50% 30%,#0F7552,var(--green))}
+.stall-sign h3{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(34px,3.4vw,48px);line-height:.95;text-transform:uppercase;color:var(--white)}
+.stall-sign p{margin:6px 0 0;color:#E6EEF9}
+.stall-body{padding:18px 24px 24px;display:grid;gap:16px;align-content:start}
+.stall img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:4px}
+.stall ul{list-style:none;margin:0;padding:0;border-top:2px solid rgba(255,255,255,.6)}
+.stall li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1.5px solid rgba(255,255,255,.35)}
+.stall li span:last-child{font-weight:700}
+.stall .big{font-family:var(--display);font-weight:900;font-size:64px;line-height:.9;color:var(--yellow);font-variant-numeric:tabular-nums}
+.stall .big small{font-size:26px}
+.stall a.more{color:var(--white);font-weight:700}
+.stall.clean blockquote{margin:0;font-size:16px;color:#E3F3EC}
+
+/* ---------- voices ---------- */
+.voices{background:var(--red);color:var(--white);padding:clamp(56px,7vw,96px) 0;position:relative;overflow:hidden}
+.voices .sec-title{color:var(--yellow)}
+.quotes{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.quotes figure{margin:0;border-top:3px solid var(--yellow);padding-top:20px}
+.quotes blockquote{margin:0;font-size:clamp(20px,1.9vw,26px);line-height:1.4}
+.quotes figcaption{margin-top:14px;font-weight:700;color:var(--yellow)}
+.quotes figcaption span{font-weight:400;color:#FFE3E8}
+
+/* ---------- visit the stall ---------- */
+.visit{background:var(--ink);color:var(--white);padding:clamp(56px,7vw,96px) 0 0}
+.visit .sec-title{color:var(--yellow)}
+.visit-grid{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.addr{font-size:clamp(22px,2.2vw,30px);line-height:1.3;margin:0}
+.addr .num{color:var(--yellow);font-size:1.15em}
+.lines{list-style:none;margin:0;padding:0;border-top:3px solid var(--yellow)}
+.lines li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1.5px solid rgba(255,253,245,.35)}
+.lines .num{font-size:30px;color:var(--white);text-decoration:none}
+.lines a.num:hover{color:var(--yellow)}
+.lines small{color:#CFC6B2;font-size:15px}
+.visit-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn.yellow{background:var(--yellow);color:var(--ink);box-shadow:0 3px 0 var(--yellow-deep),0 8px 16px rgba(0,0,0,.3)}
+.legal{margin-top:clamp(48px,6vw,72px);border-top:1.5px solid rgba(255,253,245,.25);padding:22px 0 28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:14px;color:#CFC6B2}
+.legal .num{font-size:16px;color:var(--white)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .tickets{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .menu-grid,.train-head,.stall-row,.quotes,.visit-grid{grid-template-columns:minmax(0,1fr)}
+  .board .wrap{grid-template-columns:minmax(0,1fr)}
+  .name{white-space:normal}
+  .name span{display:block}
+  .name span+span{margin-left:0}
+  .est-cell,.unit-cell{justify-self:start}
+  .est-cell{grid-row:1}
+  .rail .cta{margin-left:0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  form.find{grid-template-columns:minmax(0,1fr)}
+  form.find .btn{width:100%}
+  .tickets{grid-template-columns:minmax(0,1fr)}
+  .rail ul{gap:0 4px}
+  .rail a{font-size:17px;padding:10px 10px 12px}
+  .rail li:first-child a{padding-left:0}
+  .rail .cta{flex-basis:100%}
+  .rail .cta a{text-align:center;margin-bottom:14px;font-size:19px}
+  .strip .wrap{font-size:13px}
+  .est{width:96px}
+  .est .num{font-size:34px}
+  .unit .num{font-size:24px}
+  .facts li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .lines .num{font-size:24px}
+  .sig-photo{aspect-ratio:16/9}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <p><span>MOM-licensed employment agency</span><span>EA Licence <b>07C4306</b> · <b>11C4954</b></span></p>
+    <p><a href="tel:+6563448807">Call <b data-cms="phone">6344 8807</b></a><a href="https://wa.me/6592300333">WhatsApp <b>9230 0333</b></a></p>
+  </div>
+</div>
+
+<header class="board on-red" id="board">
+  <div class="wrap">
+    <div>
+      <p class="name" aria-label="United Channel"><span>United</span><span>Channel</span></p>
+    </div>
+    <div class="est-cell"><div class="est"><small>Est.</small><span class="num">2007</span></div></div>
+    <p class="tag" data-cms="tagline">Maid agency of Katong. <b>Helpers trained at our own centre</b>, work permits handled at our counter.</p>
+    <div class="unit-cell"><div class="unit"><span class="num">#01-23/24/25</span><small>Katong Shopping Centre</small></div></div>
+    <nav class="rail" aria-label="Main">
+      <ul>
+        <li><a href="#menu">Services</a></li>
+        <li><a href="#training">Training centre</a></li>
+        <li><a href="#helpers">Helpers</a></li>
+        <li><a href="#aircon">Aircon</a></li>
+        <li><a href="#cleaning">Cleaning</a></li>
+        <li><a href="#visit">Visit us</a></li>
+        <li class="cta"><a href="#find">Find a helper</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="menu" id="menu" aria-labelledby="find-title">
+  <div class="wrap menu-grid">
+    <article class="sig" id="find">
+      <figure class="sig-photo">
+        <img src="assets/img/training-1.webp" alt="Three helpers in red aprons practising ironing at the United Channel training centre" width="1400" height="933">
+        <figcaption>At our training centre, Katong</figcaption>
+      </figure>
+      <div class="sig-body">
+        <div class="sig-head"><span class="code" aria-hidden="true">01</span><h1 id="find-title">Find a helper</h1></div>
+        <p class="sig-lede">Tell the counter what your home needs. We match you with helpers our trainers have assessed, then arrange the interview.</p>
+        <form class="find" id="findForm">
+          <div class="field"><label for="f-nat">Nationality</label>
+            <select id="f-nat" name="nat"><option value="">Any</option><option>Myanmar</option><option>Indonesian</option><option>Filipino</option></select></div>
+          <div class="field"><label for="f-st">Status</label>
+            <select id="f-st" name="st"><option value="">Any</option><option value="Fresh">Fresh</option><option value="Transfer">Transfer</option><option value="Ex-Singapore">Ex-Singapore</option></select></div>
+          <div class="field"><label for="f-need">Main care</label>
+            <select id="f-need" name="need"><option value="">Any</option><option>Infant care</option><option>Elderly care</option><option>Housework</option><option>Cooking</option></select></div>
+          <button class="btn" type="submit">Show helpers</button>
+        </form>
+        <p class="sig-foot">Prefer to talk it through? Call <a href="tel:+6563448807" class="num">6344 8807</a> or walk in at Katong.</p>
+      </div>
+    </article>
+
+    <div class="list">
+      <h2>At the counter</h2>
+      <p>Everything below is handled by our staff. Quote the number when you call.</p>
+      <ol class="rows">
+        <li><span class="c">02</span><span class="t">Transfer helper</span><span class="p ask">Ask counter</span><span class="d">New maid transfer application, interviews arranged.</span></li>
+        <li><span class="c">03</span><span class="t">Direct hire</span><span class="p ask">Ask counter</span><span class="d">Already found your helper? We file the application.</span></li>
+        <li><span class="c">04</span><span class="t">Work permit</span><span class="p ask">Ask counter</span><span class="d">Renewal, passport renewal and cancellation with MOM.</span></li>
+        <li><span class="c">05</span><span class="t">Medical, insurance &amp; bond</span><span class="p ask">Ask counter</span><span class="d">Check-up arrangement, personal/medical insurance and security bond.</span></li>
+        <li><span class="c">06</span><span class="t">Housing &amp; holiday drop-off</span><span class="p ask">Ask counter</span><span class="d">Lodging, holiday drop-off and airport shuttle.</span></li>
+        <li><span class="c">07</span><span class="t">Consultation &amp; counselling</span><span class="p ask">Ask counter</span><span class="d">For employer and helper, before and after placement.</span></li>
+        <li><span class="c">08</span><span class="t"><a href="#cleaning">Part-time cleaning</a></span><span class="p">from $18/hr</span><span class="d">One-time or regular, by UC Cleaning.</span></li>
+        <li><span class="c">09</span><span class="t"><a href="#aircon">Aircon servicing</a></span><span class="p ask">Ask counter</span><span class="d">Cleaning, chemical wash, installation, repair.</span></li>
+      </ol>
+      <div class="sticker">
+        <svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 2l7 12 13-6 2 14 14 0-4 13 12 7-10 10 10 10-12 7 4 13-14 0-2 14-13-6-7 12-7-12-13 6-2-14-14 0 4-13-12-7 10-10-10-10 12-7-4-13 14 0 2-14 13 6z"/><text x="50" y="47" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="19" fill="#B80D29">FREE</text><text x="50" y="66" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="15" fill="#B80D29">TICKET</text></svg>
+        <div><strong data-cms="promoTitle">Full-time maid promotion</strong><p data-cms="promoText">Free air ticket and in-house training when you hire a full-time helper through us.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="queue" aria-labelledby="q-title">
+  <div class="wrap">
+    <h2 class="sec-title" id="q-title">Take a number.<br>We handle the queue.</h2>
+    <p class="sec-lede">Hiring a helper in Singapore runs through MOM step by step. Here is who does what, from your first visit to her first month with you.</p>
+    <ol class="tickets">
+      <li class="ticket"><div class="q"><small>Queue</small><span class="num">1</span></div><h3>Choose &amp; interview</h3><p>Shortlist from trainer-assessed helpers, interview in person or by video.</p><span class="who">You + us</span></li>
+      <li class="ticket lock"><div class="q"><small>Queue</small><span class="num">2</span></div><h3>Work permit application</h3><p>We file with MOM. Once approved, the hire is set: changes after this point take a new application.</p><span class="who">Our counter</span></li>
+      <li class="ticket"><div class="q"><small>Queue</small><span class="num">3</span></div><h3>Medical, insurance &amp; bond</h3><p>Check-up arranged, insurance and security bond sorted before she starts.</p><span class="who">Our counter</span></li>
+      <li class="ticket"><div class="q"><small>Queue</small><span class="num">4</span></div><h3>Arrival &amp; settling in</h3><p>Airport pick-up, refresher training in Singapore, then home to you.</p><span class="who">Us</span></li>
+      <li class="ticket"><div class="q"><small>Queue</small><span class="num">5</span></div><h3>Aftercare</h3><p>Counselling for you and your helper, renewals and transfers when needed.</p><span class="who">Always us</span></li>
+    </ol>
+    <p class="queue-note">Ticket 2 is the point of no return: after MOM approval the hire is fixed. That is why we take time on ticket 1.</p>
+  </div>
+</section>
+
+<section class="train" id="training" aria-labelledby="t-title">
+  <div class="wrap train-head">
+    <div>
+      <h2 class="sec-title" id="t-title">Trained twice before she meets you.</h2>
+      <p class="sec-lede">Our helpers train in their home country before deployment. On arrival they train again at our own centre in Singapore. Trainers assess each helper, and their reports tell our staff who suits your home.</p>
+    </div>
+    <ul class="facts">
+      <li><b>At home</b><span>Training in her native country before she leaves.</span></li>
+      <li><b>In Singapore</b><span>Refresher training at our centre to keep standards up.</span></li>
+      <li><b>Assessed</b><span>Trainer reports guide how we match helper and family.</span></li>
+    </ul>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Photos from the training centre">
+    <figure><img src="assets/img/training-1.webp" alt="Helpers practising ironing" width="1400" height="933"><figcaption>Ironing and garment care</figcaption></figure>
+    <figure><img src="assets/img/training-2.webp" alt="A helper practising helping an elderly person from a wheelchair" width="1400" height="933"><figcaption>Elderly care and safe transfers</figcaption></figure>
+    <figure><img src="assets/img/training-3.webp" alt="Helpers practising infant and patient care in the training room" width="1400" height="933"><figcaption>Infant and patient care</figcaption></figure>
+    <figure><img src="assets/img/training-4.webp" alt="Helpers studying together at a table" width="1400" height="933"><figcaption>Classroom lessons</figcaption></figure>
+    <figure><img src="assets/img/training-5.webp" alt="A helper vacuuming the training room" width="1400" height="933"><figcaption>Housekeeping routines</figcaption></figure>
+  </div>
+  <div class="reel-ctl">
+    <button class="round" type="button" id="prev" aria-label="Previous photo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+    <button class="round" type="button" id="next" aria-label="Next photo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+  </div>
+</section>
+
+<section class="today" id="helpers" aria-labelledby="h-title">
+  <div class="wrap">
+    <div class="today-head">
+      <div>
+        <h2 class="sec-title" id="h-title">Helpers available</h2>
+        <p class="sec-lede" id="h-sum">Showing all helpers.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by status">
+        <button class="chip" type="button" data-st="" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-st="Fresh" aria-pressed="false">Fresh</button>
+        <button class="chip" type="button" data-st="Transfer" aria-pressed="false">Transfer</button>
+        <button class="chip" type="button" data-st="Ex-Singapore" aria-pressed="false">Ex-Singapore</button>
+      </div>
+    </div>
+    <ul class="helpers" id="helperList" aria-live="polite"></ul>
+    <p class="sample">Sample profiles for the revamp preview. The live site will pull real profiles from the CMS. Full profiles are shown to registered employers.</p>
+  </div>
+</section>
+
+<section class="stalls" aria-labelledby="s-title">
+  <div class="wrap">
+    <h2 class="sec-title" id="s-title">Next door: two more stalls.</h2>
+    <p class="sec-lede">The same team keeps the rest of your home running.</p>
+    <div class="stall-row">
+      <article class="stall air" id="aircon">
+        <div class="stall-sign"><h3>Aircon servicing</h3><p>For HDB, condo and landed homes.</p></div>
+        <div class="stall-body">
+          <img src="assets/img/aircon-1.webp" alt="Technician testing an aircon fan coil" width="640" height="480">
+          <ul>
+            <li><span>General cleaning</span><span>Ask counter</span></li>
+            <li><span>Chemical wash, all models</span><span>Ask counter</span></li>
+            <li><span>Installation &amp; replacement</span><span>Ask counter</span></li>
+            <li><span>Maintenance &amp; repair</span><span>Ask counter</span></li>
+          </ul>
+          <a class="more" href="#visit">Book a technician</a>
+        </div>
+      </article>
+      <article class="stall clean" id="cleaning">
+        <div class="stall-sign"><h3>UC Cleaning</h3><p>Part-time, one-time and contract cleaning.</p></div>
+        <div class="stall-body">
+          <p class="big">$18<small>/hr</small></p>
+          <p>Part-time cleaning starts from $18 an hour. Our trained cleaners clean your home to your list, quickly and thoroughly.</p>
+          <ul>
+            <li><span>Residential: HDB, condo, landed</span><span>Yes</span></li>
+            <li><span>Office &amp; contract cleaning</span><span>Yes</span></li>
+            <li><span>Ad-hoc, one-time cleaning</span><span>Yes</span></li>
+          </ul>
+          <a class="more" href="#visit">Book a cleaner</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="voices" aria-labelledby="v-title">
+  <div class="wrap">
+    <h2 class="sec-title" id="v-title">From employers</h2>
+    <div class="quotes">
+      <figure>
+        <blockquote>“I am very pleased with my Myanmar helper. She’s doing well in my house and I have also recommended many friends and relatives to United Channel.”</blockquote>
+        <figcaption>Ms Ann</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Many agents will not bother to help employers after the helper has cleared her loan, but the staff at United Channel were very helpful and managed to solve the problem.”</blockquote>
+        <figcaption>Eileen <span>· IT Manager</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="vi-title">
+  <div class="wrap">
+    <h2 class="sec-title" id="vi-title">Come to the counter.</h2>
+    <div class="visit-grid">
+      <div>
+        <p class="addr">865 Mountbatten Road<br><span class="num">#01-23/24/25</span> Katong Shopping Centre<br>Singapore <span class="num">437844</span></p>
+        <div class="visit-actions">
+          <a class="btn yellow" href="https://www.google.com/maps/search/?api=1&amp;query=Katong+Shopping+Centre+865+Mountbatten+Road">Get directions</a>
+          <a class="btn" href="https://wa.me/6592300333">WhatsApp us</a>
+        </div>
+      </div>
+      <ul class="lines">
+        <li><a class="num" href="tel:+6563448807">6344 8807</a><small>Office</small></li>
+        <li><a class="num" href="tel:+6563450806">6345 0806</a><small>Office</small></li>
+        <li><a class="num" href="tel:+6597371024">9737 1024</a><small>Mobile</small></li>
+        <li><a class="num" href="tel:+6592300333">9230 0333</a><small>Mobile · WhatsApp</small></li>
+        <li><a href="mailto:unitedes@singnet.com.sg">unitedes@singnet.com.sg</a><small>Email</small></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>United Channel Employment Agency · Singapore since 2007</span>
+      <span>EA Licence <span class="num">07C4306</span> · <span class="num">11C4954</span> · Reg. No. <span class="num">201605261D</span></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+  // signboard powers on once
+  const board = document.getElementById('board');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    board.classList.add('dark');
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => board.classList.remove('dark'), 180)));
+  }
+
+  // sample helpers (preview data)
+  const helpers = [
+    {n:'Aye Aye', nat:'Myanmar', st:'Fresh', age:28, exp:'Cared for her grandmother at home', care:['Elderly care','Housework'], c:'#B80D29'},
+    {n:'Siti Rahma', nat:'Indonesian', st:'Transfer', age:34, exp:'4 years with a Singapore family, two children', care:['Infant care','Cooking'], c:'#1F4E9C'},
+    {n:'Maria Lourdes', nat:'Filipino', st:'Ex-Singapore', age:39, exp:'6 years in Singapore, elderly couple', care:['Elderly care','Cooking'], c:'#0D6B4C'},
+    {n:'Thin Thin', nat:'Myanmar', st:'Transfer', age:31, exp:'2 years in Singapore, HDB family of five', care:['Housework','Cooking'], c:'#7E0A1D'},
+    {n:'Dewi Lestari', nat:'Indonesian', st:'Fresh', age:26, exp:'Trained in infant care at home and in Singapore', care:['Infant care','Housework'], c:'#4A3F2E'},
+    {n:'Grace Ann', nat:'Filipino', st:'Transfer', age:36, exp:'3 years with a family with a newborn', care:['Infant care','Housework'], c:'#123067'}
+  ];
+  const list = document.getElementById('helperList');
+  const sum = document.getElementById('h-sum');
+  const chips = [...document.querySelectorAll('.chip')];
+  const form = document.getElementById('findForm');
+  const state = {nat:'', st:'', need:''};
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const initials = n => n.split(' ').map(w => w[0]).join('').slice(0,2);
+
+  function render(){
+    const rows = helpers.filter(h => (!state.nat || h.nat === state.nat) && (!state.st || h.st === state.st) && (!state.need || h.care.includes(state.need)));
+    const parts = [state.nat, state.st, state.need].filter(Boolean);
+    sum.textContent = rows.length + (rows.length === 1 ? ' helper' : ' helpers') + (parts.length ? ' for ' + parts.join(' · ') : ' available') + '.';
+    list.innerHTML = rows.length ? rows.map(h => `
+      <li class="helper">
+        <div class="helper-top"><span class="mono" style="background:${h.c}" aria-hidden="true">${esc(initials(h.n))}</span>
+          <div><h3>${esc(h.n)}</h3><span class="st">${esc(h.st)}</span></div></div>
+        <dl><dt>Nationality</dt><dd>${esc(h.nat)}</dd><dt>Age</dt><dd>${h.age}</dd></dl>
+        <p style="margin:0;font-size:15px">${esc(h.exp)}</p>
+        <ul class="skills">${h.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+        <a href="#visit">Ask about ${esc(h.n.split(' ')[0])}</a>
+      </li>`).join('') : `<li class="empty"><strong>No helper matches all three right now.</strong><br>Loosen one choice, or call 6344 8807 and we will look for you.</li>`;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.st === state.st)));
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    state.nat = form.nat.value; state.st = form.st.value; state.need = form.need.value;
+    render();
+    document.getElementById('helpers').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
+  chips.forEach(c => c.addEventListener('click', () => { state.st = c.dataset.st; form.st.value = state.st; render(); }));
+  render();
+
+  // training reel controls
+  const reel = document.getElementById('reel');
+  const step = dir => { const f = reel.querySelector('figure'); reel.scrollBy({left: dir * (f.offsetWidth + 16), behavior:'smooth'}); };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  reel.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  // live edits from the CMS shell
+  addEventListener('message', e => {
+    const d = e.data;
+    if (!d || d.type !== 'uc-cms') return;
+    document.querySelectorAll(`[data-cms="${d.key}"]`).forEach(el => {
+      if (d.key === 'tagline') { el.textContent = d.value; } else { el.textContent = d.value; }
+    });
+  });
+  if (parent !== window) parent.postMessage({type:'uc-cms-ready'}, '*');
+}
+</script>
+</body>

@@ -1,0 +1,100 @@
+{
+  "title": "United Channel homepage: choose the visual world",
+  "question": "The roll assigned The Stall Signboard. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Stall Signboard",
+      "kicker": "THE ROLL",
+      "lineage": "Singapore hawker-stall lightbox signboards and numbered menu boards",
+      "thesis": "The agency as Singapore's most trusted stall: Unit #01-23 Katong, Est. 2007, services on a numbered lit menu board.",
+      "palette": ["#C8102E", "#FFD23F", "#0F5132", "#FFF8E6", "#1A1A1A"],
+      "materials": ["backlit acrylic lightbox", "vinyl-cut lettering", "numbered menu tiles", "queue-number tickets"],
+      "viewport": "A full-width lit signboard reading UNITED CHANNEL · Est. 2007 · #01-23 Katong; below it, a numbered menu board (01 Hire a helper, 02 Transfer, 03 Work permit...) where the primary action, Find a helper, is item 01, with a working filter (nationality, status) and a call/WhatsApp strip.",
+      "risk": "It can read as a food stall or as cheap if the craft is thin, and helpers must never appear on the priced menu: only services carry prices.",
+      "raised": [
+        {"from": "challenger-darkroom", "raise": "The hiring journey runs as fixed numbered stations with marked points of no return (selection, MOM application, medical, arrival), shown as queue-ticket steps."},
+        {"from": "challenger-forge", "raise": "Every number on the page (licence nos., phones, prices, years) is set in tabular numerals on ruled lines, so facts read as measured."},
+        {"from": "challenger-secession", "raise": "The signboard frame holds one calm reading column inside it, like a clearing; the frame never crowds the copy."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Katong Tile & Shophouse",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Peranakan encaustic tiles and pastel shophouse fronts of Katong/Joo Chiat, where the office is",
+      "thesis": "A home-from-home agency rooted on its own street: the page is a shophouse front, and each service is a tile in the five-foot way.",
+      "palette": ["#2E6E8E", "#F2B8C6", "#7FB77E", "#F7EFE2", "#23303A"],
+      "materials": ["glazed encaustic tile", "shophouse pilaster and pintu pagar", "lime-washed plaster"],
+      "viewport": "A shophouse facade drawn as the hero frame, with doors that open into the helper search; tile-pattern service grid below it.",
+      "risk": "It's the most familiar 'Singapore heritage' look and can drift toward tourist souvenir; tiles as ornament are easy to overdo."
+    },
+    {
+      "id": "challenger-darkroom",
+      "label": "Darkroom Safelight Bay",
+      "verdict": "declined",
+      "lineage": "photographic darkroom stations",
+      "thesis": "Hiring as fixed darkroom stations: expose, develop, fix.",
+      "palette": ["#E07A1F", "#2B2B2B", "#BDBDBD", "#F4F1EA"],
+      "materials": ["amber safelight", "wet silver print"],
+      "viewport": "Stations in order under amber light, with the helper's profile developing into view.",
+      "risk": "Employers don't see themselves in a darkroom, and the amber reads gloomy for a trust purchase.",
+      "case": "Fused: the hiring steps map to stations, but audience identification is low and it adds no clarity over a numbered board.",
+      "kept": "Fixed ordered stations with marked irreversible points.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-darkroom-safelight-bay-hero.webp"
+    },
+    {
+      "id": "challenger-miura",
+      "label": "Miura-fold Sheet",
+      "verdict": "declined",
+      "lineage": "deployable aerospace fold patterns",
+      "thesis": "One pull unfolds all the paperwork the agency handles.",
+      "palette": ["#FFFFFF", "#C9A227", "#8A8A8A", "#9CC3E6"],
+      "materials": ["scored matte sheet", "gold foil packet"],
+      "viewport": "A small packet labelled 'your helper' unfolds into the full MOM paperwork sheet.",
+      "risk": "Too abstract for older employers; the fold metaphor needs explaining.",
+      "case": "Fused: elegant as a paperwork metaphor, but households don't identify with it and it loses on clarity.",
+      "kept": "One control propagates across linked state.",
+      "hero": "https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-miura-orbit-sheet-hero.webp"
+    },
+    {
+      "id": "challenger-secession",
+      "label": "Secession Folk Border",
+      "verdict": "declined",
+      "lineage": "Kraków Młoda Polska review pages",
+      "thesis": "Ornament grows in from the margins around one important text.",
+      "palette": ["#F5EEDC", "#5E8C61", "#C98B8B", "#3B4A5A"],
+      "materials": ["flat-printed ornament", "fine outline"],
+      "viewport": "A floral border grows toward the headline.",
+      "risk": "Foreign to Singapore households, and it reads decorative.",
+      "case": "Fused: no audience link, and the ornament competes with the offer.",
+      "kept": "One calm reading column held inside a frame.",
+      "hero": "https://impeccable.style/worlds/cards/design-canon-mloda-polska-secession-page-hero.webp"
+    },
+    {
+      "id": "challenger-forge",
+      "label": "Blacksmith Scale Shower",
+      "verdict": "declined",
+      "lineage": "power-hammer forging",
+      "thesis": "Brutal, measured transformation.",
+      "palette": ["#1C1C1C", "#6B6E70", "#C0392B", "#FFE9B0"],
+      "materials": ["forged iron", "black scale"],
+      "viewport": "Industrial caps with force numerals.",
+      "risk": "Harsh and intimidating for a care service.",
+      "case": "Fused: wrong temperament for home care, so it loses both axes.",
+      "kept": "Tabular numerals on ruled measurement lines.",
+      "hero": "https://impeccable.style/worlds/cards/metal-forging-patina-blacksmith-scale-shower-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean, trustworthy maid-agency site, executed impeccably.",
+    "palette": ["#FFFFFF", "#0B3D5C", "#14A3A3", "#F4F7F9"],
+    "materials": ["clean grid", "warm family photography"],
+    "viewport": "A hero photo of a family with a helper, a search bar, and service cards below.",
+    "risk": "It looks like every other agency in Singapore by design."
+  },
+  "steer": true
+}
