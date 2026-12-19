@@ -2,6 +2,14 @@
 
 Add the newest entry at the top. Record decisions, page merges and removals, redirects, and design or content updates.
 
+## 2026-12-19: Banner photos, modern hero (v2.7)
+- Client feedback: the full-width banner slider looked "too old school".
+- Kept the banner imagery but dropped the old graphics. New `hero-*.webp` files are photo-only crops of the 4 client banners: no baked-in text, phone graphics or speech bubbles.
+- The hero is now two columns:
+  - Left: the headline, intro, Find a helper search and facts.
+  - Right: a photo card with 4 tabs (Maid agency, Training, Contract cleaning, Part-time cleaning). Each tab swaps the photo and shows that banner's message as real text with a link. There's no autoplay, and the arrow keys move between tabs.
+- Removed the banner slider and its phone crops.
+
 ## 2026-12-19: Banners become the hero (v2.6)
 - Client request: reuse the banner images in the home hero and redesign the layout to suit.
 - The hero now runs, top to bottom:
