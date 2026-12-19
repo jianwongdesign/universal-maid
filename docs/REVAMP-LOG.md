@@ -118,3 +118,6 @@ Headline all white with a yellow underline on "No. 1 maid agency" (replaces navy
 
 ## v3.3 — One colour tone
 Dropped the extra tints (yellow/mint/pink service cards, multicolour avatars, gold quote mark, yellow UC band). Palette is now the blue family (brand blue, soft blue, navy) with yellow only as the accent for buttons, underlines, promo strip and ticker stars.
+
+## v3.4 — Colour harmony
+Revert point before this change: git tag revert-point-v3.3 (commit 8c0b632). All neutrals now tinted from the brand blue hue (text #4A5570, muted #646E8A, lines #DFE5F2, soft #EEF2FB); one navy #1C2A52 for top bar, ticker, register band and footer; yellow warmed to #FFC83D.
