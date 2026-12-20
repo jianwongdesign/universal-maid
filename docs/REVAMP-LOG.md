@@ -121,3 +121,6 @@ Dropped the extra tints (yellow/mint/pink service cards, multicolour avatars, go
 
 ## v3.4 — Colour harmony
 Revert point before this change: git tag revert-point-v3.3 (commit 8c0b632). All neutrals now tinted from the brand blue hue (text #4A5570, muted #646E8A, lines #DFE5F2, soft #EEF2FB); one navy #1C2A52 for top bar, ticker, register band and footer; yellow warmed to #FFC83D.
+
+## v3.5 — Favicon
+New icon set drawn in code from the logo's interlocking U and C: favicon.svg (rounded brand-blue tile, white U, yellow C with a blue gap), favicon.ico (16/32/48), favicon-32.png, apple-touch-icon.png (180, full-bleed). Linked from home, CMS shell and the signboard concept; replaces the wide logo.png that was unreadable at tab size.
