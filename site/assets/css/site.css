@@ -675,6 +675,7 @@ footer a{color:#DCE3F3}
 .pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg)}
 .prose>.pic,.prose>.pair,.prose>.gallery,.prose>.tiles,.prose>.logos{margin-top:26px;margin-bottom:8px}
 .pic img{aspect-ratio:16/9}
+.pic-whole img{aspect-ratio:auto;max-height:none}
 .pic-sm{background:var(--blue-soft);border-radius:var(--r-lg);padding:18px;display:grid;place-items:center}
 .pic-sm img{aspect-ratio:auto;width:auto;max-height:300px;border-radius:var(--r)}
 .gallery{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
@@ -716,3 +717,4 @@ footer a{color:#DCE3F3}
 .media-text h2{font-size:clamp(22px,2vw,27px);margin-top:0}
 .media-text h3{margin-top:0}
 @media (max-width:560px){.prose>.media{grid-template-columns:minmax(0,1fr);gap:16px}.media img{aspect-ratio:16/10}}
+.pair .fit img{object-fit:contain;background:var(--blue-soft)}

@@ -79,10 +79,15 @@ DROP = {
     "aircon-servicing": {"start_at": "Experience The Gold Standard in Aircon Servicing with United Channel"},
     "uc-cleaning": {"drop": {"UC Cleaning | Services | Why Choose Us?", "Services", "Book Now", "6344 8807",
                              "Why Choose Us?"}},
-    "new-maid-transfer": {"drop": {"United Channel Maid Agency Services"}},
     "gallery/deployment": {"drop": {"Show All | Row 1 | Row 2 | Row 3 | Row 4"}},
     "testimonial": {"drop": {"Employer | Maid"}},
     "about-us": {"drop": {"About Us"}},
+    # copy clean-up (proofread 2026-12-21)
+    "myanmar-maids-singapore": {"drop_idx": {15, 16}},   # closing paragraph + link appeared twice; keep the second
+    "myanmar-maid-promo": {"drop_idx": {8}},   # "Why Choose Us?" ribbon graphic, not a photo
+    "registration": {"drop": {"In accordance with Singapore Ministry of Manpower directives, please Register to view actual photo of domestic helpers."}},
+    "renewal-work-permit": {"drop": {"Click here to view our Renewal of Work Permit or Passport Services."}},   # linked to itself
+    "new-maid-transfer": {"drop": {"United Channel Maid Agency Services"}, "drop_idx": {8}},   # COVID-era "Waiver of SHN Fees" (14-day quarantine)
 }
 H1_OVERRIDE = {
     "about-us": "About United Channel", "training-center": "Our training centre",
@@ -152,7 +157,25 @@ def map_href(href, prefix):
     return h  # blog posts and other pages stay on the live site for now
 
 
+def url_label(href):
+    """Readable link text for links whose text on the live site was a raw URL."""
+    if "facebook.com" in href:
+        return "our Facebook page"
+    m = re.match(r"https?://(www\.)?unitedchannel\.com\.sg/?(.*)$", href.strip())
+    if m:
+        path = m.group(2).split("#")[0].split("?")[0].strip("/")
+        if path == "":
+            return "our homepage"
+        if path in PAGES:
+            return TITLE_FIX.get(path) or LABEL.get(path) or page_title(path).split(" | ")[0]
+    return None
+
+
 def fix_inline(h, prefix):
+    def relabel(m):
+        label = url_label(html.unescape(m.group(1)))
+        return f'<a href="{m.group(1)}"{m.group(2)}>{E(label)}</a>' if label else m.group(0)
+    h = re.sub(r'<a href="([^"]*)"([^>]*)>\s*(?:https?://|www\.)[^<]*</a>', relabel, h)
     h = re.sub(r'href="([^"]*)"', lambda m: 'href="%s"' % E(map_href(html.unescape(m.group(1)), prefix), True), h)
     h = h.replace("**", "")
     return h
@@ -262,8 +285,11 @@ def render_blocks(blocks, prefix, path):
                 out.append(f'<div class="{cls}"{style}>' + "".join(
                     f'<figure>{img_tag(r["src"], r["alt"], prefix)}</figure>' for r in run) + "</div>")
             elif len(run) == 2:
-                out.append('<div class="pair">' + "".join(
-                    f'<figure>{img_tag(r["src"], r["alt"], prefix)}</figure>' for r in run) + "</div>")
+                def fig(r):   # banners/ads far from 4:3 are shown whole rather than cropped
+                    im = IMAGES[r["src"]]
+                    fit = abs(im["w"] / im["h"] - 4 / 3) > 0.35
+                    return f'<figure{" class=\"fit\"" if fit else ""}>{img_tag(r["src"], r["alt"], prefix)}</figure>'
+                out.append('<div class="pair">' + "".join(fig(r) for r in run) + "</div>")
             else:
                 r = run[0]
                 w = IMAGES[r["src"]]["w"]
@@ -282,7 +308,8 @@ def render_blocks(blocks, prefix, path):
                                    f'<div class="media-text">{body}</div></div>')
                         i = j
                         continue
-                out.append(f'<figure class="pic{" pic-sm" if w < 300 else ""}">{img_tag(r["src"], r["alt"], prefix)}</figure>')
+                whole = w / IMAGES[r["src"]]["h"] > 2   # wide banners/ads carry text: never crop them
+                out.append(f'<figure class="pic{" pic-sm" if w < 300 else ""}{" pic-whole" if whole else ""}">{img_tag(r["src"], r["alt"], prefix)}</figure>')
             if icon_html:
                 out.append(icon_html)
             continue
@@ -493,7 +520,9 @@ def page_hero(prefix, path, h1, lede, img, actions=True):
 </section>'''
 
 
-HIDE_SIDE = {"thank-you-for-your-submission", "coming-soon", "google-adwords-services", "maid-search-1", "fdw-search"}
+# web-agency sales copy that sat on the old site (not United Channel content): kept at its URL, linked from nowhere
+UNLISTED = {"our-partner", "google-adwords-services"}
+HIDE_SIDE = {"thank-you-for-your-submission", "coming-soon", "maid-search-1", "fdw-search"} | UNLISTED
 
 
 def aside_html(prefix, path):
@@ -566,10 +595,34 @@ def redirect_page(path, to_path):
 
 
 # ---------------------------------------------------------------- generic page
+from copy_fixes import FIXES
+FIX_HITS = {}   # (path, old) -> times applied, to report fixes that no longer match
+
+
+def apply_fixes(path, blocks):
+    def fix(sv):
+        for fp, a, b in FIXES:
+            if (fp == "*" or fp == path) and a in sv:
+                FIX_HITS[(fp, a)] = FIX_HITS.get((fp, a), 0) + sv.count(a)
+                sv = sv.replace(a, b)
+        return sv
+    for b in blocks:
+        for k in ("text", "html", "alt"):
+            if isinstance(b.get(k), str):
+                b[k] = fix(b[k])
+        if isinstance(b.get("items"), list):
+            b["items"] = [fix(x) if isinstance(x, str) else x for x in b["items"]]
+        if isinstance(b.get("rows"), list):
+            b["rows"] = [[fix(c) if isinstance(c, str) else c for c in r] for r in b["rows"]]
+    return blocks
+
+
 def prepare(path):
     p = PAGES[path]
-    blocks = [dict(b) for b in p["blocks"]]
+    blocks = apply_fixes(path, [dict(b) for b in p["blocks"]])
     d = DROP.get(path, {})
+    if "drop_idx" in d:   # by position, for blocks repeated word for word on the live page
+        blocks = [b for i, b in enumerate(blocks) if i not in d["drop_idx"]]
     if "start_at" in d:
         k = next(i for i, b in enumerate(blocks) if b.get("text") == d["start_at"])
         blocks = blocks[k:]
@@ -617,6 +670,10 @@ def prepare(path):
         g = GROUP_OF.get(path)
         img = FALLBACK_IMG[g[0]] if g else None
     desc = p["desc"] or re.sub("<[^>]+>", "", lede or "")[:155]
+    for fp, a, b in FIXES:
+        if (fp == "*" or fp == path) and a in desc:
+            FIX_HITS[(fp, a)] = FIX_HITS.get((fp, a), 0) + 1
+            desc = desc.replace(a, b)
     return title, h1, lede, img, blocks, desc
 
 
@@ -637,7 +694,7 @@ def faq_body(prefix, _blocks):
         m = re.match(r"faq/([\w-]+)$", path)
         if not m:
             continue
-        bl = [b for b in p["blocks"]]
+        bl = apply_fixes("faq", [dict(b) for b in p["blocks"]])
         q = re.sub(r"\s+-\s+United Channel$", "", p["title"])
         if bl and bl[0].get("text") == q:
             bl = bl[1:]
@@ -705,7 +762,7 @@ def sitemap_body(prefix, _b):
     out = ['<div class="sitemap">']
     for key, name, hub, pages in GROUPS:
         out.append(f'<div class="side-card"><h2>{E(name)}</h2><ul class="side-links">' + "".join(
-            f'<li><a href="{rel(prefix, p)}">{E(l)}</a></li>' for p, l in pages) + "</ul></div>")
+            f'<li><a href="{rel(prefix, p)}">{E(l)}</a></li>' for p, l in pages if p not in UNLISTED) + "</ul></div>")
     out.append("</div>")
     return "".join(out)
 
@@ -788,7 +845,7 @@ def account_body(kind):
 
 def links_body(prefix, blocks):
     names = {"MOM": ("Ministry of Manpower", "https://www.mom.gov.sg/"),
-             "Myanmar Embassy": ("Embassy of Myanmar", ""), "EOP": ("Employment Orientation Programme", ""),
+             "Myanmar Embassy": ("Embassy of Myanmar", ""), "EOP": ("Employer Orientation Programme", ""),
              "Philippine Embassy": ("Embassy of the Philippines", ""), "AEAs": ("Association of Employment Agencies", ""),
              "Levy": ("Foreign domestic worker levy", ""), "Indonesia Embassy": ("Embassy of Indonesia", ""),
              "IRAS": ("Inland Revenue Authority", "https://www.iras.gov.sg/"), "Facebook": ("United Channel on Facebook", "https://www.facebook.com/unitedchannel/")}
@@ -907,6 +964,10 @@ def main():
             out.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>FAQ</title><meta http-equiv="refresh" content="0; url={t}"></head><body><p><a href="{t}">Read the answer</a></p></body></html>\n')
     patch_home()
     print("built", built, "pages,", len(REDIRECTS), "redirects")
+    stale = [(fp, a) for fp, a, _ in FIXES if (fp, a) not in FIX_HITS]
+    print(f"copy fixes: {len(FIXES) - len(stale)} applied" + (f", {len(stale)} matched nothing:" if stale else ""))
+    for fp, a in stale:
+        print(f"  {fp or '/'}: {a!r}")
 
 
 if __name__ == "__main__":

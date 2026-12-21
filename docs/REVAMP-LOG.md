@@ -155,3 +155,11 @@ Photos that only exist at 350–500px on the live site (UC Cleaning, guide artic
 - Page titles fixed: Advance Placement Scheme (live title was "Refer to Friend"), Maid Search Results (was a duplicate of Search Maid), Training Centre, Testimonials, Google AdWords Services, Tips & Guides for Employers.
 - Meta descriptions: 4 missing ones generated, long ones clipped to ~155 characters (homepage rewritten).
 - Images the live site left without alt text now use the page heading (gallery photos) or "Client logo"; hub-card photos stay decorative because the card text describes them.
+
+## v4.6: proofread and copy clean-up (21 Dec 2026)
+- Full proofread of all 55 pages. 93 typo and grammar corrections applied at build time from `tools/copy_fixes.py`, e.g. "Ptd Ltd" → "Pte Ltd", "colling" → "cooling", "you an trust", "is not highly discouraged" → "is highly discouraged", and spaces before "?"/"!". The build lists any fix that stops matching.
+- Removed: COVID-era "Waiver of SHN Fees" paragraph, a duplicated closing paragraph, a duplicated registration sentence, a self-link on Renewal of Work Permit, the "Why Choose Us?" ribbon graphic.
+- Raw URLs used as link text now show the page name.
+- "Our Partner" and "Google AdWords Services" (a web agency's sales copy) are no longer linked from menus or the sitemap.
+- Wide banners and ads (wider than 2:1, or far from 4:3 in a pair) are shown whole instead of cropped.
+- Facts that only the client can confirm (numbers, branches, prices, promotions, claims) are in `docs/CLIENT-QUESTIONS.md`.
