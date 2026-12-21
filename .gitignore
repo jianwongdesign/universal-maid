@@ -10,3 +10,4 @@ node_modules/
 !.impeccable/review/mobile.png
 .impeccable/questions/
 __pycache__/
+tools/.fontcache/

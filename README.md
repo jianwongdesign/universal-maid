@@ -32,6 +32,7 @@ tools/
   build_pages.py        # content/pages.json -> site/<path>/index.html; also patches homepage nav/footer links
   trim_letterbox.py     # crops white bars/canvas baked into live thumbnails and logos (rerun-safe)
   copy_fixes.py         # typo/grammar corrections applied on top of the live-site text at build time
+  make_og.py            # share cards + Open Graph tags; set SITE_URL to the live domain at launch
 PRODUCT.md              # product facts the design must respect
 .impeccable/            # design workflow files (direction contract, review captures)
 docs/

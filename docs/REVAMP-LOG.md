@@ -163,3 +163,8 @@ Photos that only exist at 350–500px on the live site (UC Cleaning, guide artic
 - "Our Partner" and "Google AdWords Services" (a web agency's sales copy) are no longer linked from menus or the sitemap.
 - Wide banners and ads (wider than 2:1, or far from 4:3 in a pair) are shown whole instead of cropped.
 - Facts that only the client can confirm (numbers, branches, prices, promotions, claims) are in `docs/CLIENT-QUESTIONS.md`.
+
+## v4.7: Open Graph share previews (21 Dec 2026)
+- Every page now has og:* and twitter:* tags (title, description, absolute URL, canonical) and its own 1200×630 share card in `site/assets/og/`: logo, page heading and "Call 6344 8807" on a brand-blue panel, with the page's hero photo beside them.
+- `tools/make_og.py` runs at the end of `build_pages.py`. **At launch, change `SITE_URL` in it to https://www.unitedchannel.com.sg/**, because share URLs must be absolute.
+- UC Cleaning's description now describes cleaning, not maids.

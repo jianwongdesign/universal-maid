@@ -554,6 +554,11 @@ TITLE_FIX = {   # live-site titles that were wrong, duplicated or misspelt
 }
 
 
+DESC_FIX = {   # live descriptions that describe the wrong service
+    "uc-cleaning": "Part-time, one-time and contract cleaning for homes and offices in Singapore by UC Cleaning, part of United Channel. Call 6344 8807 or WhatsApp 9230 0333.",
+}
+
+
 def meta_desc(desc, title):
     d = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", desc or "")).strip()
     if not d:
@@ -565,7 +570,7 @@ def meta_desc(desc, title):
 
 
 def write_page(path, title, desc, hero, body, prefix, with_aside=True, extra_js=""):
-    desc = meta_desc(desc, title)
+    desc = meta_desc(DESC_FIX.get(path, desc), title)
     g = GROUP_OF.get(path)
     current_nav = NAV_OF_GROUP.get(g[0]) if g else None
     if path in ("faq", "testimonial", "uc-cleaning", "aircon-servicing", "services", "about-us", "search-maid", "tips-tricks", "contact-us"):
@@ -964,6 +969,8 @@ def main():
             out.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>FAQ</title><meta http-equiv="refresh" content="0; url={t}"></head><body><p><a href="{t}">Read the answer</a></p></body></html>\n')
     patch_home()
     print("built", built, "pages,", len(REDIRECTS), "redirects")
+    import make_og   # share cards + Open Graph tags (needs the built pages)
+    make_og.main()
     stale = [(fp, a) for fp, a, _ in FIXES if (fp, a) not in FIX_HITS]
     print(f"copy fixes: {len(FIXES) - len(stale)} applied" + (f", {len(stale)} matched nothing:" if stale else ""))
     for fp, a in stale:
