@@ -158,10 +158,15 @@ def fix_inline(h, prefix):
     return h
 
 
+PAGE_ALT = [""]   # fallback alt text for images the live site left undescribed: the page's heading
+
+
 def img_tag(src_url, alt, prefix, cls="", lazy=True, sizes=None):
     im = IMAGES.get(src_url)
     if not im:
         return ""
+    if not (alt or "").strip():
+        alt = "Client logo" if im.get("logo") else PAGE_ALT[0]
     a = E(alt or "", True)
     c = f' class="{cls}"' if cls else ""
     return (f'<img{c} src="{prefix}{im["src"]}" alt="{a}" width="{im["w"]}" height="{im["h"]}"'
@@ -510,7 +515,28 @@ def aside_html(prefix, path):
 </aside>'''
 
 
+TITLE_FIX = {   # live-site titles that were wrong, duplicated or misspelt
+    "maid-search-1": "Maid Search Results",        # live site used "Search Maid" for two pages
+    "facetoface": "Advance Placement Scheme",       # live title was "Refer to Friend"
+    "training-center": "Training Centre",
+    "testimonial": "Testimonials",
+    "google-adwords-services": "Google AdWords Services",
+    "tips-tricks": "Tips & Guides for Employers",
+}
+
+
+def meta_desc(desc, title):
+    d = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", desc or "")).strip()
+    if not d:
+        d = (f"{title.split(' | ')[0]}. United Channel Employment Agency, Katong Shopping Centre, "
+             "Singapore. Call 6344 8807 or WhatsApp 9230 0333.")
+    if len(d) > 158:
+        d = d[:155].rsplit(" ", 1)[0].rstrip(",.;:-") + "…"
+    return d
+
+
 def write_page(path, title, desc, hero, body, prefix, with_aside=True, extra_js=""):
+    desc = meta_desc(desc, title)
     g = GROUP_OF.get(path)
     current_nav = NAV_OF_GROUP.get(g[0]) if g else None
     if path in ("faq", "testimonial", "uc-cleaning", "aircon-servicing", "services", "about-us", "search-maid", "tips-tricks", "contact-us"):
@@ -597,6 +623,8 @@ def prepare(path):
 def build_generic(path, body_override=None, with_aside=True, extra_js="", hero_img=True):
     prefix = "../" * (path.count("/") + 1)
     title, h1, lede, img, blocks, desc = prepare(path)
+    PAGE_ALT[0] = re.sub("<[^>]+>", "", h1 or title)
+    title = TITLE_FIX.get(path, title)
     body = body_override(prefix, blocks) if body_override else render_blocks(blocks, prefix, path)
     hero = page_hero(prefix, path, h1, lede, img if hero_img else None)
     write_page(path, title + " | United Channel", desc, hero, body, prefix, with_aside, extra_js)

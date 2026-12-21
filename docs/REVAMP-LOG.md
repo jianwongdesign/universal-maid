@@ -150,3 +150,8 @@ The maid cards on the search pages were capped at the 72-character reading width
 
 ## v4.4 — Small photos beside their text
 Photos that only exist at 350–500px on the live site (UC Cleaning, guide articles, aircon pages) were shown small inside an empty soft-blue frame. They now sit beside the heading and paragraph that follow them (photo ~40%, near its real size so it stays sharp, top-aligned); on phones they stack with the photo on top. The framed style is kept only for images under 300px.
+
+## v4.5 — Titles, descriptions, alt text
+- Page titles fixed: Advance Placement Scheme (live title was "Refer to Friend"), Maid Search Results (was a duplicate of Search Maid), Training Centre, Testimonials, Google AdWords Services, Tips & Guides for Employers.
+- Meta descriptions: 4 missing ones generated, long ones clipped to ~155 characters (homepage rewritten).
+- Images the live site left without alt text now use the page heading (gallery photos) or "Client logo"; hub-card photos stay decorative because the card text describes them.
