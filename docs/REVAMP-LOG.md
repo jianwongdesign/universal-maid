@@ -138,3 +138,9 @@ Content flags for the client: UC Cleaning page says $20/hour while the homepage 
 - Single small images sit centred in a soft-blue frame; image blocks get more space from the text around them.
 - Galleries pick 3, 4 or 5 columns, whichever fills the last row best; on phones an odd last photo spans the full width.
 - tools/trim_letterbox.py removed the white bars baked into 43 of the live site's 300x300 gallery thumbnails, and the white canvas around 11 client logos. Client logos now show as an even wall of cards (Recruitments page).
+
+## v4.2 — Mobile pass on every page
+- Checked all 67 pages (54 built pages, homepage, FAQ redirects, utility pages) at 360, 390 and 768px with an automated audit (sideways scroll, elements past the screen edge, tap-target size, text size), then reviewed full-page phone screenshots of each.
+- Fixed: a raw URL in an FAQ answer pushed the page wider than a 360px phone (long links now wrap); top-bar phone numbers, footer links, contact-detail links, side-menu links and homepage service links are now 44px-tall tap targets on phones; helper tags and labels raised from 12.5px to 13px.
+- Layout: an odd last tile in feature-tile grids spans the full width on phones and tablets; tiny 71px decoration icons (Our Partner, Google AdWords pages) show as small icon chips instead of blown-up or framed images.
+- Remaining small targets are only links inside sentences, which is normal for body text.

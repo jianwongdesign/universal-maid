@@ -237,6 +237,14 @@ def render_blocks(blocks, prefix, path):
                 i += 1
             if not run:
                 continue
+            # tiny icons (old page-builder decorations, ~71px) never join photo pairs or galleries
+            icons = [r for r in run if IMAGES[r["src"]]["w"] <= 120 and not IMAGES[r["src"]].get("logo")]
+            icon_html = ('<div class="icon-row">' + "".join(
+                f'<figure class="pic-icon">{img_tag(r["src"], r["alt"], prefix)}</figure>' for r in icons) + "</div>") if icons else ""
+            run = [r for r in run if r not in icons]
+            if not run:
+                out.append(icon_html)
+                continue
             if len(run) >= 3:
                 small = all(IMAGES[r["src"]]["w"] <= 420 for r in run)
                 logos = all(IMAGES[r["src"]].get("logo") for r in run) or \
@@ -255,6 +263,8 @@ def render_blocks(blocks, prefix, path):
                 r = run[0]
                 w = IMAGES[r["src"]]["w"]
                 out.append(f'<figure class="pic{" pic-sm" if w < 520 else ""}">{img_tag(r["src"], r["alt"], prefix)}</figure>')
+            if icon_html:
+                out.append(icon_html)
             continue
 
         # heading cards: 3+ same-level headings (h3-h5) each followed by up to 2 short paragraphs
