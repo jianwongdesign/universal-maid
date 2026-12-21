@@ -31,7 +31,7 @@ tools/
   extract_live.py       # saved live HTML -> content/pages.json (drops the injected spam)
   build_pages.py        # content/pages.json -> site/<path>/index.html; also patches homepage nav/footer links
   trim_letterbox.py     # crops white bars/canvas baked into live thumbnails and logos (rerun-safe)
-- `tools/copy_fixes.py`: typo/grammar corrections applied on top of the live-site text at build time
+  copy_fixes.py         # typo/grammar corrections applied on top of the live-site text at build time
 PRODUCT.md              # product facts the design must respect
 .impeccable/            # design workflow files (direction contract, review captures)
 docs/
