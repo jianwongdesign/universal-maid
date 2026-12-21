@@ -632,7 +632,7 @@ footer a{color:#DCE3F3}
 .awards-page figure{background:var(--blue-soft)}
 .finder-page{margin:0;max-width:none;background:var(--blue-soft);box-shadow:none}
 .maids-page{grid-template-columns:repeat(4,minmax(0,1fr))}
-.prose .maids-page{display:grid;gap:16px}
+.prose .maids-page{display:grid;gap:16px;max-width:none}
 .prose .maids-page>li{padding-left:18px}
 .prose .maids-page>li::before{content:none}
 .profile-card{display:flex;align-items:center;gap:18px;background:var(--blue-soft);border-radius:var(--r-lg);padding:20px}

@@ -144,3 +144,6 @@ Content flags for the client: UC Cleaning page says $20/hour while the homepage 
 - Fixed: a raw URL in an FAQ answer pushed the page wider than a 360px phone (long links now wrap); top-bar phone numbers, footer links, contact-detail links, side-menu links and homepage service links are now 44px-tall tap targets on phones; helper tags and labels raised from 12.5px to 13px.
 - Layout: an odd last tile in feature-tile grids spans the full width on phones and tablets; tiny 71px decoration icons (Our Partner, Google AdWords pages) show as small icon chips instead of blown-up or framed images.
 - Remaining small targets are only links inside sentences, which is normal for body text.
+
+## v4.3 — Maid search grid full width
+The maid cards on the search pages were capped at the 72-character reading width meant for text lists, so four cards squeezed into ~70% of the row. The card grid now spans the full content width (names and ages fit on one line).
