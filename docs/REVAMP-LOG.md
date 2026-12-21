@@ -124,3 +124,6 @@ Revert point before this change: git tag revert-point-v3.3 (commit 8c0b632). All
 
 ## v3.5 — Favicon
 New icon set drawn in code from the logo's interlocking U and C: favicon.svg (rounded brand-blue tile, white U, yellow C with a blue gap), favicon.ico (16/32/48), favicon-32.png, apple-touch-icon.png (180, full-bleed). Linked from home, CMS shell and the signboard concept; replaces the wide logo.png that was unreadable at tab size.
+
+## v3.6 — Direct demo link + blog/awards rows
+The root link now opens the homepage (site/index.html); the CMS shell moved to cms.html; home.html redirects to ./. Blog and Awards no longer share a row with uneven heights: Blog is a full-width row of two horizontal post cards, Awards a full-width soft-blue panel (text left, two award tiles right).

@@ -5,8 +5,8 @@ A revamp of the United Channel maid agency website, https://www.unitedchannel.co
 ## Preview link
 
 - **Revamp preview (GitHub Pages, rebuilt on every push to `main`):**
-  - Site manager: https://jianwongdesign.github.io/universal-maid/
-  - Homepage only: https://jianwongdesign.github.io/universal-maid/home.html
+  - Homepage (demo link): https://jianwongdesign.github.io/universal-maid/
+  - Site manager (CMS demo): https://jianwongdesign.github.io/universal-maid/cms.html
   - Signboard concept (alternative): https://jianwongdesign.github.io/universal-maid/concepts/signboard.html
 - The preview is hidden from search engines (`noindex` and `robots.txt`), but anyone with the link can open it.
 - An older copy also exists as a private Claude artifact: https://claude.ai/artifact/UrikFPDFSJy7bLRhnTxQq3
@@ -16,8 +16,9 @@ A revamp of the United Channel maid agency website, https://www.unitedchannel.co
 
 ```
 site/
-  index.html            # WordPress-style site manager: edit homepage text live, page plan, audit
-  home.html             # revamped homepage ("The Stall Signboard" design)
+  index.html            # revamped homepage (the demo link opens this)
+  cms.html              # WordPress-style site manager: edit homepage text live, page plan, audit
+  home.html             # redirect to ./ for old links
   assets/img/           # client photos (training centre, aircon); provenance in *.json sidecars
 PRODUCT.md              # product facts the design must respect
 .impeccable/            # design workflow files (direction contract, review captures)
