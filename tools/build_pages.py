@@ -239,14 +239,22 @@ def render_blocks(blocks, prefix, path):
                 continue
             if len(run) >= 3:
                 small = all(IMAGES[r["src"]]["w"] <= 420 for r in run)
-                logos = small and all(r["src"].lower().endswith(".png") for r in run)
+                logos = all(IMAGES[r["src"]].get("logo") for r in run) or \
+                    (small and all(r["src"].lower().endswith(".png") for r in run))
                 cls = "logos" if logos else "gallery"
-                out.append(f'<div class="{cls}">' + "".join(
+                k = len(run)
+                # fullest last row wins; ties prefer 4, then 3, then 5 columns
+                cols = min((4, 3, 5), key=lambda c: (-(k % c or c) / c, (4, 3, 5).index(c)))
+                style = f' style="--cols:{cols}"' if cls == "gallery" else ""
+                out.append(f'<div class="{cls}"{style}>' + "".join(
+                    f'<figure>{img_tag(r["src"], r["alt"], prefix)}</figure>' for r in run) + "</div>")
+            elif len(run) == 2:
+                out.append('<div class="pair">' + "".join(
                     f'<figure>{img_tag(r["src"], r["alt"], prefix)}</figure>' for r in run) + "</div>")
             else:
-                for r in run:
-                    w = IMAGES[r["src"]]["w"]
-                    out.append(f'<figure class="pic{" pic-sm" if w < 520 else ""}">{img_tag(r["src"], r["alt"], prefix)}</figure>')
+                r = run[0]
+                w = IMAGES[r["src"]]["w"]
+                out.append(f'<figure class="pic{" pic-sm" if w < 520 else ""}">{img_tag(r["src"], r["alt"], prefix)}</figure>')
             continue
 
         # heading cards: 3+ same-level headings (h3-h5) each followed by up to 2 short paragraphs
