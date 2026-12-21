@@ -19,7 +19,17 @@ site/
   index.html            # revamped homepage (the demo link opens this)
   cms.html              # WordPress-style site manager: edit homepage text live, page plan, audit
   home.html             # redirect to ./ for old links
+  <page-path>/index.html  # all other live pages, same URLs as the old site (built, do not hand-edit)
+  assets/css/site.css   # shared styles for every page
+  assets/js/site.js     # shared menu + preview-form behaviour
   assets/img/           # client photos (training centre, aircon); provenance in *.json sidecars
+  assets/img/live/      # images copied from the live pages (WebP, max 1400px); sources in content/images.json
+content/
+  pages.json            # text, links and images extracted from the 57 live pages + 12 FAQ answers
+  images.json           # live image URL -> local WebP file
+tools/
+  extract_live.py       # saved live HTML -> content/pages.json (drops the injected spam)
+  build_pages.py        # content/pages.json -> site/<path>/index.html; also patches homepage nav/footer links
 PRODUCT.md              # product facts the design must respect
 .impeccable/            # design workflow files (direction contract, review captures)
 docs/
@@ -27,6 +37,12 @@ docs/
     site-inventory.md   # page count, page groups, issues, full table of the 57 pages
     all-urls.csv        # all 137 sitemap URLs (type, url, lastmod), for redirect mapping
   REVAMP-LOG.md         # running log of revamp decisions and updates
+```
+
+## Rebuilding the pages
+
+```
+python tools/build_pages.py   # needs beautifulsoup4 + lxml only for extract_live.py
 ```
 
 ## Current site at a glance (audited 2026-12-19)
