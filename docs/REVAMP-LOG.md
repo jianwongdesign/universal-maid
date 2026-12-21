@@ -147,3 +147,6 @@ Content flags for the client: UC Cleaning page says $20/hour while the homepage 
 
 ## v4.3 — Maid search grid full width
 The maid cards on the search pages were capped at the 72-character reading width meant for text lists, so four cards squeezed into ~70% of the row. The card grid now spans the full content width (names and ages fit on one line).
+
+## v4.4 — Small photos beside their text
+Photos that only exist at 350–500px on the live site (UC Cleaning, guide articles, aircon pages) were shown small inside an empty soft-blue frame. They now sit beside the heading and paragraph that follow them (photo ~40%, near its real size so it stays sharp, top-aligned); on phones they stack with the photo on top. The framed style is kept only for images under 300px.

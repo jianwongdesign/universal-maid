@@ -262,7 +262,22 @@ def render_blocks(blocks, prefix, path):
             else:
                 r = run[0]
                 w = IMAGES[r["src"]]["w"]
-                out.append(f'<figure class="pic{" pic-sm" if w < 520 else ""}">{img_tag(r["src"], r["alt"], prefix)}</figure>')
+                # small photo (no bigger original exists): sit it beside the heading/text that follows,
+                # at close to its real size, instead of stretching it soft across the column
+                if 300 <= w < 600 and not icons:
+                    j, k = i, 0
+                    if j < n and blocks[j]["t"] == "h" and blocks[j]["lvl"] >= 2:
+                        j += 1
+                    while j < n and blocks[j]["t"] == "p" and not is_cta(blocks[j]) and k < 2:
+                        j += 1
+                        k += 1
+                    if k:
+                        body = render_blocks(blocks[i:j], prefix, path)
+                        out.append(f'<div class="media"><figure>{img_tag(r["src"], r["alt"], prefix)}</figure>'
+                                   f'<div class="media-text">{body}</div></div>')
+                        i = j
+                        continue
+                out.append(f'<figure class="pic{" pic-sm" if w < 300 else ""}">{img_tag(r["src"], r["alt"], prefix)}</figure>')
             if icon_html:
                 out.append(icon_html)
             continue

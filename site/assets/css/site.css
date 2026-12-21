@@ -706,3 +706,13 @@ footer a{color:#DCE3F3}
 .pic-icon{margin:0;width:52px;height:52px;border-radius:14px;background:var(--blue-soft);display:grid;place-items:center}
 .pic-icon img{max-width:34px;max-height:34px;width:auto;height:auto}
 @media (max-width:860px){.tiles>.tile:last-child:nth-child(odd){grid-column:1/-1}.tiles>.tile:last-child:nth-child(odd) img{aspect-ratio:2/1}}
+/* small photo beside its heading/text (photos that only exist at ~350-500px) */
+.prose>.media{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;max-width:none;margin-top:30px}
+.prose>.media+*{margin-top:30px}
+.media figure{margin:0}
+.media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg)}
+.media-text>*{margin:0}
+.media-text>*+*{margin-top:12px}
+.media-text h2{font-size:clamp(22px,2vw,27px);margin-top:0}
+.media-text h3{margin-top:0}
+@media (max-width:560px){.prose>.media{grid-template-columns:minmax(0,1fr);gap:16px}.media img{aspect-ratio:16/10}}
